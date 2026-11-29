@@ -1,0 +1,43 @@
+  <header class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1>Galéria</h1>
+      <p>Naše spoločné chvíle. Kliknutím na fotku ju zväčšíš.</p>
+    </div>
+    <div class="btn-group flex-wrap" role="group" aria-label="Filter albumov" id="albumFilter">
+      <input type="radio" class="btn-check" name="album" id="al-all" value="" checked>
+      <label class="btn btn-outline-primary" for="al-all">Všetko</label>
+      <input type="radio" class="btn-check" name="album" id="al-vylety" value="Výlety">
+      <label class="btn btn-outline-primary" for="al-vylety">Výlety</label>
+      <input type="radio" class="btn-check" name="album" id="al-skolka" value="Škôlka">
+      <label class="btn btn-outline-primary" for="al-skolka">Škôlka</label>
+      <input type="radio" class="btn-check" name="album" id="al-skola" value="Škola">
+      <label class="btn btn-outline-primary" for="al-skola">Škola</label>
+      <input type="radio" class="btn-check" name="album" id="al-doma" value="Doma">
+      <label class="btn btn-outline-primary" for="al-doma">Doma</label>
+    </div>
+  </header>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="photoGrid" aria-live="polite"></div>
+
+  <!-- MODAL: FOTKA -->
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoTitle">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="photoTitle">Fotka</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+        </div>
+        <div class="modal-body p-0">
+          <img src="img/galeria-1.jpg" class="w-100 photo-large" id="photoImg" alt="">
+          <div class="p-3">
+            <p class="mb-1" id="photoText"></p>
+            <span class="small text-body-secondary" id="photoMeta"></span>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-outline-primary" id="photoPrev"><i class="bi bi-chevron-left" aria-hidden="true"></i> Predchádzajúca</button>
+          <button type="button" class="btn btn-outline-primary" id="photoNext">Ďalšia <i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,558 @@
+/* =====================================================================
+   Family Organizer — theme.css
+   Bootstrap 5.3 + vlastná tokenová vrstva (base → semantic → component)
+   Použitie: <html lang="sk" data-bs-theme="dark" data-member="daska">
+   Načítať PO bootstrap.min.css
+   ===================================================================== */
+
+
+/* ---------- 1. BASE TOKENS (surové hodnoty) ---------- */
+:root {
+  /* navy škála – o 1–2 stupne svetlejšia než klasický "control room" */
+  --c-navy-950: #16224a;
+  --c-navy-900: #1b2a5c;
+  --c-navy-800: #24376f;
+  --c-navy-700: #2e4485;
+  --c-navy-600: #3a539b;
+  --c-navy-500: #4a66b3;
+  --c-navy-300: #c4d1f5;
+  --c-navy-100: #f3f6ff;
+
+  /* akcenty */
+  --c-blue-400:   #6b9bff;
+  --c-blue-300:   #b8cfff;
+  --c-mint-400:   #6ee7b7;
+  --c-yellow-400: #f7d774;
+  --c-coral-400:  #f4907a;
+  --c-violet-400: #b49cff;
+  --c-ink:        #0f1d47; /* text na svetlých akcentoch */
+
+  /* rozmery */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --touch-min: 44px;   /* min. dotyková plocha */
+  --icon-chore: 48px;  /* ikona domácej práce – pre deti */
+  --space: 1rem;
+
+  --font-ui: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. SEMANTIC TOKENS (zámer) ---------- */
+:root {
+  --color-bg:          var(--c-navy-600);
+  --color-surface:     var(--c-navy-700);
+  --color-surface-2:   var(--c-navy-800);  /* inputy, vnorené plochy */
+  --color-chrome:      var(--c-navy-900);  /* navbar, footer */
+  --color-border:      var(--c-navy-500);
+  --color-text:        var(--c-navy-100);
+  --color-text-muted:  var(--c-navy-300);
+
+  --color-action:        var(--c-blue-400);
+  --color-action-hover:  var(--c-blue-300);
+  --color-on-action:     var(--c-ink);
+
+  --color-success: var(--c-mint-400);
+  --color-warning: var(--c-yellow-400);
+  --color-danger:  var(--c-coral-400);
+  --color-info:    var(--c-blue-400);
+
+  /* členovia domácnosti – farba = identita: Daška coral, Vláďa violet, Riško yellow, Samík mint */
+  --member-daska:  var(--c-coral-400);
+  --member-vlada:  var(--c-violet-400);
+  --member-risko:  var(--c-yellow-400);
+  --member-samik:  var(--c-mint-400);
+
+  /* aktívny člen (prepína sa cez data-member na <html>) */
+  --color-me: var(--color-action);
+}
+
+[data-member="daska"] { --color-me: var(--member-daska); }
+[data-member="vlada"] { --color-me: var(--member-vlada); }
+[data-member="risko"] { --color-me: var(--member-risko); }
+[data-member="samik"] { --color-me: var(--member-samik); }
+
+/* ---------- 3. BOOTSTRAP MAPPING ---------- */
+[data-bs-theme="dark"] {
+  --bs-body-font-family: var(--font-ui);
+  --bs-body-bg: var(--color-bg);
+  --bs-body-bg-rgb: 58, 83, 155;
+  --bs-body-color: var(--color-text);
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-secondary-bg: var(--color-surface-2);
+  --bs-tertiary-bg: var(--color-surface);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--r-md);
+  --bs-border-radius-lg: var(--r-lg);
+  --bs-border-radius-pill: var(--r-pill);
+
+  --bs-primary: var(--color-action);
+  --bs-primary-rgb: 107, 155, 255;
+  --bs-primary-text-emphasis: var(--c-blue-300);
+  --bs-primary-bg-subtle: rgba(107, 155, 255, .16);
+  --bs-primary-border-subtle: rgba(107, 155, 255, .4);
+  --bs-success-rgb: 110, 231, 183;
+  --bs-warning-rgb: 247, 215, 116;
+  --bs-danger-rgb: 244, 144, 122;
+  --bs-info-rgb: 107, 155, 255;
+
+  --bs-link-color: var(--c-blue-300);
+  --bs-link-color-rgb: 184, 207, 255;
+  --bs-link-hover-color: #ffffff;
+  --bs-focus-ring-color: rgba(107, 155, 255, .45);
+}
+
+/* ---------- 4. COMPONENT TOKENS ---------- */
+
+/* Buttons */
+.btn { min-height: var(--touch-min); font-weight: 700; border-radius: var(--r-md); }
+.btn-primary {
+  --bs-btn-bg: var(--color-action);
+  --bs-btn-border-color: var(--color-action);
+  --bs-btn-color: var(--color-on-action);
+  --bs-btn-hover-bg: var(--color-action-hover);
+  --bs-btn-hover-border-color: var(--color-action-hover);
+  --bs-btn-hover-color: var(--color-on-action);
+  --bs-btn-active-bg: var(--color-action-hover);
+  --bs-btn-active-color: var(--color-on-action);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--c-blue-300);
+  --bs-btn-border-color: var(--color-action);
+  --bs-btn-hover-bg: var(--color-action);
+  --bs-btn-hover-color: var(--color-on-action);
+  --bs-btn-active-bg: var(--color-action);
+}
+.btn-success { --bs-btn-bg: var(--color-success); --bs-btn-border-color: var(--color-success); --bs-btn-color: var(--c-ink); --bs-btn-hover-color: var(--c-ink); }
+.btn-warning { --bs-btn-bg: var(--color-warning); --bs-btn-border-color: var(--color-warning); --bs-btn-color: var(--c-ink); }
+.btn-danger  { --bs-btn-bg: var(--color-danger);  --bs-btn-border-color: var(--color-danger);  --bs-btn-color: var(--c-ink); }
+.btn-me      { --bs-btn-bg: var(--color-me); --bs-btn-border-color: var(--color-me); --bs-btn-color: var(--c-ink);
+               --bs-btn-hover-bg: var(--color-me); --bs-btn-hover-color: var(--c-ink); filter: none; }
+
+/* Navbar */
+.navbar { background: var(--color-chrome); }
+.navbar .nav-link { display: flex; align-items: center; gap: .5rem; min-height: var(--touch-min); }
+.navbar .nav-link.active { color: #fff; }
+.brand-logo { font-weight: 800; letter-spacing: .02em; }
+.brand-logo .dot { color: var(--color-me); }
+
+/* Cards / widgety (panely dashboardu) */
+.card, .widget {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: var(--r-lg);
+  background: var(--color-surface);
+  border-radius: var(--r-lg);
+}
+.widget { padding: 1.25rem; }
+.row > [class*="col"] > .widget:only-child { height: 100%; }
+.widget-title { font-size: 1rem; font-weight: 700; color: var(--color-text); margin-bottom: .75rem; }
+.kpi-value { font-size: 2.25rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi-label { color: var(--color-text-muted); font-size: .875rem; }
+.trend { display: inline-flex; align-items: center; gap: .25rem; padding: .2rem .6rem;
+         border-radius: var(--r-pill); font-weight: 700; font-size: .8rem; color: var(--c-ink); }
+.trend-up   { background: var(--color-success); }
+.trend-down { background: var(--color-danger); }
+
+/* Forms */
+.form-control, .form-select {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-border);
+  min-height: var(--touch-min);
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color);
+}
+.form-check-input:checked { background-color: var(--color-action); border-color: var(--color-action); }
+.input-group-text { background: var(--color-chrome); border-color: var(--color-border); color: var(--color-text-muted); }
+
+/* Tabs & pills */
+.nav-tabs { --bs-nav-tabs-border-color: var(--color-border);
+            --bs-nav-tabs-link-active-bg: var(--color-surface);
+            --bs-nav-tabs-link-active-border-color: var(--color-border) var(--color-border) var(--color-surface);
+            --bs-nav-tabs-link-active-color: #fff; }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--color-me); --bs-nav-pills-link-active-color: var(--c-ink); }
+
+/* Pagination (aj DataTables) */
+.pagination { --bs-pagination-bg: var(--color-surface-2);
+              --bs-pagination-border-color: var(--color-border);
+              --bs-pagination-color: var(--color-text);
+              --bs-pagination-hover-bg: var(--color-border);
+              --bs-pagination-active-bg: var(--color-action);
+              --bs-pagination-active-border-color: var(--color-action);
+              --bs-pagination-active-color: var(--c-ink); }
+.table { --bs-table-bg: transparent; --bs-table-striped-bg: rgba(255,255,255,.04); --bs-table-hover-bg: rgba(255,255,255,.08); }
+
+/* Breadcrumb */
+.breadcrumb { --bs-breadcrumb-divider-color: var(--color-text-muted); --bs-breadcrumb-item-active-color: var(--color-text-muted); }
+
+/* Modal */
+.modal { --bs-modal-bg: var(--color-surface); --bs-modal-border-color: var(--color-border); --bs-modal-border-radius: var(--r-lg); }
+
+/* Carousel – text cez obrázok */
+.carousel-item { height: clamp(170px, 18vw, 230px); background: var(--c-navy-950); }
+.carousel-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+.carousel-caption { text-align: left; left: 2rem; right: 2rem; top: 50%; bottom: auto; transform: translateY(-50%); padding: 0; }
+.carousel-caption h2 { font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 2.1rem); margin: .5rem 0 .25rem; }
+.carousel-counter { position: absolute; right: 2rem; bottom: 1.5rem; z-index: 2; font-weight: 700; font-size: .9rem; }
+.carousel-caption .badge { background: var(--color-me); color: var(--c-ink); }
+
+/* ---------- 5. DOMÁCE KOMPONENTY ---------- */
+
+/* Avatar člena – krúžok vo farbe člena */
+.avatar {
+  --size: 40px;
+  --ring: var(--color-border);
+  width: var(--size); height: var(--size);
+  border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 3px var(--ring);
+  background: var(--color-surface-2);
+  display: inline-grid; place-items: center; font-weight: 800; color: var(--c-ink);
+}
+.avatar-sm { --size: 28px; }
+.avatar-lg { --size: 72px; }
+.avatar[data-member="daska"] { --ring: var(--member-daska); }
+.avatar[data-member="vlada"] { --ring: var(--member-vlada); }
+.avatar[data-member="risko"] { --ring: var(--member-risko); }
+.avatar[data-member="samik"] { --ring: var(--member-samik); }
+
+/* Chip člena (kalendár, tabuľka financií) */
+.member-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem;
+               border-radius: var(--r-pill); font-weight: 700; font-size: .8rem; color: var(--c-ink);
+               background: var(--chip, var(--color-action)); }
+.member-chip[data-member="daska"] { --chip: var(--member-daska); }
+.member-chip[data-member="vlada"] { --chip: var(--member-vlada); }
+.member-chip[data-member="risko"] { --chip: var(--member-risko); }
+.member-chip[data-member="samik"] { --chip: var(--member-samik); }
+
+/* Karta domácej práce – 3 stavy: free | claimed | done  (rozšírenie 1) */
+.chore {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .75rem 1rem; border-radius: var(--r-lg);
+  background: var(--color-surface); border: 2px solid transparent;
+  min-height: 72px;
+}
+.chore-icon { font-size: var(--icon-chore); line-height: 1; width: var(--icon-chore); text-align: center; }
+.chore-name { font-weight: 700; font-size: 1.05rem; }
+.chore-meta { color: var(--color-text-muted); font-size: .85rem; }
+.chore[data-state="free"]    { border: 2px dashed var(--color-border); background: transparent; }
+.chore[data-state="claimed"] { border-color: var(--owner, var(--color-action)); }
+.chore[data-state="done"]    { background: var(--color-surface-2); }
+.chore[data-state="done"] .chore-tile { filter: grayscale(.6); }
+.chore[data-state="done"] .chore-name { text-decoration: line-through; }
+.chore[data-owner="daska"] { --owner: var(--member-daska); }
+.chore[data-owner="vlada"] { --owner: var(--member-vlada); }
+.chore[data-owner="risko"] { --owner: var(--member-risko); }
+.chore[data-owner="samik"] { --owner: var(--member-samik); }
+
+/* Ring gauge – hviezdičky / splnené úlohy  (rozšírenie 2) */
+.ring {
+  --value: 0;               /* 0–100 */
+  --ring-color: var(--color-me);
+  --size: 120px;
+  width: var(--size); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--value) * 1%), var(--color-surface-2) 0);
+  display: grid; place-items: center; position: relative;
+}
+.ring::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--color-surface); }
+.ring > * { position: relative; text-align: center; }
+.ring-value { font-size: 1.6rem; font-weight: 800; color: var(--ring-color); font-variant-numeric: tabular-nums; }
+.ring-label { font-size: .8rem; color: var(--color-text-muted); }
+
+/* Rebríček hviezdičiek – horizontálne pruhy */
+.rank-bar { height: 12px; border-radius: var(--r-pill); background: var(--color-surface-2); overflow: hidden; }
+.rank-bar > span { display: block; height: 100%; width: calc(var(--value, 0) * 1%); background: var(--bar, var(--color-action)); border-radius: inherit; }
+
+/* Toast pochvaly */
+.toast { --bs-toast-bg: var(--color-chrome); --bs-toast-border-color: var(--color-me); --bs-toast-color: var(--color-text); }
+
+/* ---------- 6. REŽIM NÁSTENKY / TABLET  (rozšírenie 5) ---------- */
+body.kiosk { font-size: 1.25rem; }
+body.kiosk .navbar,
+body.kiosk .breadcrumb,
+body.kiosk footer { display: none; }
+body.kiosk .widget { padding: 1.75rem; }
+body.kiosk .kpi-value { font-size: 3.5rem; }
+body.kiosk { --icon-chore: 72px; --touch-min: 64px; }
+.kiosk-clock { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- 7. FULLCALENDAR  (rozšírenie 7) ---------- */
+.fc {
+  --fc-page-bg-color: var(--color-surface);
+  --fc-neutral-bg-color: var(--color-surface-2);
+  --fc-border-color: var(--color-border);
+  --fc-today-bg-color: rgba(107, 155, 255, .14);
+  --fc-button-bg-color: var(--color-surface-2);
+  --fc-button-border-color: var(--color-border);
+  --fc-button-active-bg-color: var(--color-action);
+  --fc-button-active-border-color: var(--color-action);
+  --fc-event-text-color: var(--c-ink);
+}
+.fc .ev-daska { --fc-event-bg-color: var(--member-daska); --fc-event-border-color: var(--member-daska); }
+.fc .ev-vlada { --fc-event-bg-color: var(--member-vlada); --fc-event-border-color: var(--member-vlada); }
+.fc .ev-risko { --fc-event-bg-color: var(--member-risko); --fc-event-border-color: var(--member-risko); }
+.fc .ev-samik { --fc-event-bg-color: var(--member-samik); --fc-event-border-color: var(--member-samik); }
+
+/* ---------- 8. PRÍSTUPNOSŤ ---------- */
+:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .carousel-item { transition: none; } }
+
+/* ---------- 9. LAYOUT Z FIGMY ---------- */
+.navbar .nav-link { position: relative; color: var(--color-text-muted); font-weight: 600; padding-inline: .6rem !important; border-radius: 0; background: transparent; }
+.navbar .nav-link:hover, .navbar .nav-link:focus { color: #fff; }
+.navbar .nav-link.active { color: #fff; }
+.navbar .dropdown-toggle::after { border: 0; content: "\F282"; font-family: "bootstrap-icons"; font-size: .7rem; vertical-align: middle; margin-left: .35rem; }
+.dropdown-menu {
+  --bs-dropdown-bg: var(--color-chrome);
+  --bs-dropdown-border-color: var(--color-border);
+  --bs-dropdown-link-color: var(--color-text);
+  --bs-dropdown-link-hover-bg: var(--color-surface);
+  --bs-dropdown-link-hover-color: #fff;
+  --bs-dropdown-link-active-bg: var(--color-me);
+  --bs-dropdown-link-active-color: var(--c-ink);
+  --bs-dropdown-header-color: var(--color-text-muted);
+  --bs-dropdown-border-radius: var(--r-md);
+}
+.dropdown-item { display: flex; align-items: center; gap: .5rem; min-height: 40px; }
+.icon-btn { width: var(--touch-min); height: var(--touch-min); display: inline-grid; place-items: center;
+            border: 0; border-radius: var(--r-md); background: transparent; color: var(--color-text-muted); font-size: 1.2rem; }
+.icon-btn:hover { color: #fff; background: var(--color-surface); }
+.avatar-btn { background: none; border: 0; padding: 4px; display: inline-flex; align-items: center; gap: .4rem; color: var(--color-text); font-weight: 700; }
+.avatar-btn .avatar { --ring: var(--color-me); color: var(--color-text); background: var(--c-navy-900); }
+.avatar-outline { background: var(--c-navy-900) !important; color: var(--color-text) !important; }
+
+.page-head h1 { font-weight: 800; font-size: clamp(1.6rem, 2.4vw, 2rem); margin: 0; }
+.page-head p { color: var(--color-text-muted); margin: .25rem 0 0; }
+.date-pill { background: var(--color-chrome); border-radius: var(--r-pill); padding: .35rem 1rem; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.widget-sub { color: var(--color-text-muted); font-size: .85rem; margin-top: -.5rem; margin-bottom: 1rem; }
+.widget-title { font-size: 1.25rem; }
+
+.carousel { border-radius: var(--r-lg); overflow: hidden; }
+.badge-me { background: var(--color-me); color: var(--c-ink); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; border-radius: var(--r-pill); padding: .4rem .8rem; }
+
+/* ring s textom (Figma) */
+.ring { --size: 104px; }
+.ring::before { inset: 11px; }
+.ring-sm { --size: 56px; }
+.ring-sm::before { inset: 6px; }
+.ring-sm .ring-value { font-size: .8rem; }
+.ring-value { color: var(--color-text); }
+.ring-name { font-weight: 700; margin-top: .5rem; text-align: center; }
+
+/* riadok akcie */
+.event-row { display: flex; align-items: center; gap: .9rem; background: var(--color-surface-2); border-radius: var(--r-md); padding: .45rem .9rem; }
+.event-date { width: 2.2rem; text-align: center; line-height: 1.05; }
+.event-date b { display: block; font-size: 1.25rem; font-weight: 800; }
+.event-date small { font-size: .7rem; color: var(--color-text-muted); font-weight: 700; text-transform: uppercase; }
+.event-title { font-weight: 700; }
+.event-meta { font-size: .8rem; color: var(--color-text-muted); }
+.member-chip[data-member="all"] { --chip: #c3cdf2; }
+
+.kpi-value { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.win-card { background: var(--color-chrome); }
+.win-card h3 { font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.25; }
+.badge-success { background: var(--color-success); color: var(--c-ink); font-weight: 800; border-radius: var(--r-pill); padding: .35rem .8rem; }
+
+.rank-row { display: grid; grid-template-columns: 2rem 4.5rem 1fr 2.6rem; align-items: center; gap: .6rem; }
+.rank-row .avatar { --size: 30px; font-size: .75rem; background: var(--c-navy-900); color: var(--color-text); }
+.rank-row .rank-count { text-align: right; font-weight: 700; }
+.chart-box { position: relative; height: 180px; }
+
+.site-footer { color: var(--color-text-muted); font-size: .85rem; padding: 1.5rem 0 2rem; }
+@media (max-width: 991.98px) {
+  .navbar-collapse { padding: .5rem 0 1rem; }
+  .carousel-counter { display: none; }
+}
+.event-modal { border-top: 6px solid var(--color-me); }
+.event-modal .bi { color: var(--color-text-muted); }
+
+/* ---------- 10. OPRAVY: carousel v dark téme + mobil ---------- */
+[data-bs-theme="dark"] .carousel .carousel-caption { color: #fff; }
+[data-bs-theme="dark"] .carousel .carousel-indicators [data-bs-target] { background-color: #fff; }
+[data-bs-theme="dark"] .carousel .carousel-control-prev-icon,
+[data-bs-theme="dark"] .carousel .carousel-control-next-icon { filter: none; }
+.carousel-control-prev, .carousel-control-next { width: 4rem; }
+.carousel-caption { left: 4.5rem; right: 4.5rem; }
+
+.ring { --size: clamp(60px, 17vw, 104px); }
+.ring::before { inset: calc(var(--size) * .1); }
+.ring-value { font-size: clamp(.8rem, 3.6vw, 1.5rem); }
+
+@media (max-width: 575.98px) {
+  .brand-logo { font-size: 1.1rem; }
+  .avatar-btn.dropdown-toggle::after { display: none; }
+  .navbar-toggler { padding: .25rem .4rem; }
+  .carousel-item { height: 190px; }
+  .carousel-caption { left: 1.25rem; right: 1.25rem; }
+  .carousel-control-prev, .carousel-control-next { display: none; }
+  .carousel-indicators { margin-bottom: .6rem; }
+  .ring-name { font-size: .85rem; }
+}
+
+/* ---------- 11. PRÍSTUPNOSŤ A SPOLOČNÉ ---------- */
+.skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 2000; background: var(--color-action); color: var(--c-ink); padding: .5rem 1rem; border-radius: var(--r-md); font-weight: 800; }
+.breadcrumb a { text-decoration: none; }
+.toast { --bs-toast-max-width: 380px; }
+.btn-check:checked + .btn-outline-primary,
+.btn-outline-primary.active { color: var(--c-ink); }
+.section-title { font-weight: 800; font-size: 1.35rem; margin-bottom: 1rem; }
+.text-muted-2 { color: var(--color-text-muted) !important; }
+.trend { white-space: nowrap; }
+
+/* ---------- 12. FINANCIE ---------- */
+.chart-box-lg { height: 280px; }
+.donut-box { position: relative; width: 190px; height: 190px; flex: none; margin-inline: auto; }
+.donut-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.donut-center b { font-size: 1.2rem; font-weight: 800; }
+.donut-center small { color: var(--color-text-muted); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.top-list li { padding: .7rem 0; border-bottom: 1px solid var(--color-border); }
+.top-list li:last-child { border-bottom: 0; }
+.top-rank { color: var(--color-text-muted); font-weight: 700; font-size: .85rem; }
+.top-amount { font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.progress { --bs-progress-bg: var(--color-surface-2); --bs-progress-height: 1.1rem; --bs-progress-border-radius: var(--r-pill); }
+.progress-bar { color: var(--c-ink); font-weight: 800; font-size: .7rem; }
+.bg-success { background-color: var(--color-success) !important; }
+.bg-warning { background-color: var(--color-warning) !important; }
+.bg-danger  { background-color: var(--color-danger) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-danger { color: var(--color-danger) !important; }
+.text-warning { color: var(--color-warning) !important; }
+/* DataTables v tmavej téme */
+div.dt-container .dt-search input, div.dt-container .dt-length select { background-color: var(--color-surface-2); border-color: var(--color-border); }
+div.dt-container .dt-search input { min-width: 15rem; }
+div.dt-container .dt-info { color: var(--color-text-muted); }
+table.dataTable thead th { color: var(--color-text-muted); font-weight: 700; border-bottom-color: var(--color-border); white-space: nowrap; }
+table.dataTable > tbody > tr > * { border-bottom-color: rgba(255,255,255,.08); }
+
+/* ---------- 13. PROFIL ---------- */
+.avatar-xl { --size: 96px; font-size: 2.4rem; }
+.avatar { font-size: calc(var(--size) * .42); }
+.profile-side .avatar { background: var(--c-navy-900); color: var(--color-text); --ring: var(--color-me); }
+.profile-side .nav-link { color: var(--color-text-muted); font-weight: 700; }
+.profile-side .nav-link.active { color: var(--c-ink); }
+.icon-pick { width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 1.4rem; font-weight: 800;
+             background: var(--color-surface-2); border: 2px solid var(--color-border); color: var(--color-text); }
+.btn-check:checked + .icon-pick { border-color: var(--color-me); box-shadow: 0 0 0 3px var(--color-me); background: var(--c-navy-900); }
+.btn-check:focus-visible + .icon-pick, .btn-check:focus-visible + .btn { outline: 3px solid var(--color-action); outline-offset: 2px; }
+.color-swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; vertical-align: -2px; }
+.member-card { background: var(--color-surface-2); border-radius: var(--r-lg); padding: 1rem; }
+.form-label, legend.form-label { font-weight: 700; }
+.form-text { color: var(--color-text-muted); }
+select[multiple].form-select { background-image: none; }
+
+/* ---------- 14. KALENDÁR ---------- */
+.fc .ev-all { --fc-event-bg-color: #c3cdf2; --fc-event-border-color: #c3cdf2; }
+.fc { --fc-list-event-hover-bg-color: var(--color-surface-2); --fc-button-text-color: var(--color-text); --fc-button-hover-bg-color: var(--color-border); --fc-button-hover-border-color: var(--color-border); }
+.fc .fc-toolbar-title { font-weight: 800; font-size: 1.5rem; text-transform: capitalize; }
+.fc .fc-button { border-radius: var(--r-md); font-weight: 700; min-height: 40px; text-transform: capitalize; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: var(--c-ink); }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: var(--color-text-muted); text-decoration: none; font-weight: 700; text-transform: capitalize; }
+.fc .fc-day-today .fc-daygrid-day-number { background: var(--color-me); color: var(--c-ink); border-radius: 50%; min-width: 1.9rem; text-align: center; margin: 4px; }
+.fc .fc-event { font-weight: 700; font-size: .78rem; border-radius: 6px; padding: 1px 4px; cursor: pointer; }
+.fc .fc-list-event-title a { color: var(--color-text); text-decoration: none; }
+.fc .fc-list-day-cushion { background: var(--color-surface-2); }
+.fc-theme-standard .fc-list { border-color: var(--color-border); }
+.fc .fc-daygrid-more-link { color: var(--c-blue-300); }
+@media (max-width: 767.98px) { .fc .fc-toolbar { flex-wrap: wrap; gap: .5rem; } .fc .fc-toolbar-title { font-size: 1.15rem; } }
+.filter-check .form-check-input { margin-top: .55rem; }
+.filter-check .form-check-input[data-member]:checked { background-color: var(--color-me); border-color: var(--color-me); }
+.tip-card { background: var(--color-surface-2); border-radius: var(--r-lg); padding: 1rem; }
+.offcanvas { --bs-offcanvas-bg: var(--color-surface); --bs-offcanvas-border-color: var(--color-border); }
+
+.fc .fc-daygrid-event { white-space: normal; }
+.fc .fc-daygrid-block-event .fc-event-time { font-weight: 800; }
+.fc .fc-event-main-frame { flex-wrap: wrap; column-gap: 4px; }
+
+/* ---------- 15. DOMÁCE PRÁCE ---------- */
+.chore { height: 100%; }
+.chore-tile { width: 64px; height: 64px; flex: none; display: grid; place-items: center; font-size: 2.2rem; border-radius: var(--r-md); background: var(--color-surface-2); }
+.chore[data-state="claimed"] .chore-tile { background: var(--c-navy-900); }
+.chore-name { font-size: 1.05rem; font-weight: 800; margin: 0; }
+.min-w-0 { min-width: 0; }
+.day-pills { gap: .4rem; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .25rem; }
+.day-pills .nav-link { position: relative; min-width: 52px; min-height: 52px; border-radius: 50%; background: var(--color-surface); color: var(--color-text); font-weight: 800; padding: 0; }
+.day-pills .nav-link.active { background: var(--color-me); color: var(--c-ink); }
+.badge-dot { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--color-warning); color: var(--c-ink); font-size: .7rem; line-height: 20px; }
+.ring-xl { --size: 140px !important; }
+.ring-xl .ring-value { font-size: 1.6rem; }
+.ring-label { display: block; font-size: .8rem; color: var(--color-text-muted); }
+.reward { background: var(--color-surface-2); border-radius: var(--r-lg); padding: 1rem; height: 100%; }
+.reward-done { outline: 2px solid var(--color-success); }
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-border-color: var(--color-border); --bs-list-group-color: var(--color-text); }
+.nav-tabs .nav-link { color: var(--color-text-muted); font-weight: 700; min-height: 44px; }
+.nav-tabs .nav-link.active { box-shadow: inset 0 -3px 0 var(--color-me); }
+
+/* Aktívna položka menu: rovná čiara pod textom (podľa Figmy), bez pozadia a bez zaoblenia */
+.navbar .nav-link:hover, .navbar .nav-link:focus, .navbar .nav-link.show { background: transparent; }
+.navbar .nav-link::before {
+  content: ""; position: absolute; left: .6rem; right: .6rem; bottom: .1rem;
+  height: 3px; border-radius: 0; background: var(--color-me);
+  transform: scaleX(0); transition: transform .15s ease;
+}
+.navbar .nav-link.active::before { transform: scaleX(1); }
+.navbar .nav-link:not(.active):hover::before { transform: scaleX(1); background: var(--color-border); }
+@media (max-width: 991.98px) {
+  .navbar .nav-link::before { right: auto; width: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .navbar .nav-link::before { transition: none; } }
+
+/* ---------- 16. NÁKUPY ---------- */
+.cat-title { font-size: .95rem; font-weight: 800; color: var(--color-text-muted); margin: .5rem 0; }
+.shop-item .form-check-input { width: 1.5rem; height: 1.5rem; }
+.shop-item.is-done label { text-decoration: line-through; color: var(--color-text-muted); }
+.qty-input { max-width: 7.5rem; }
+.cat-select { max-width: 11rem; }
+@media (max-width: 575.98px) { .qty-input, .cat-select { max-width: none; flex-basis: 50% !important; } }
+.table { --bs-table-color: var(--color-text); }
+
+/* ---------- 17. GALÉRIA ---------- */
+.photo-card { --bs-card-bg: var(--color-surface); overflow: hidden; }
+.photo-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.photo-btn img { aspect-ratio: 10 / 7; object-fit: cover; height: auto; transition: transform .25s ease; }
+.photo-btn:hover img, .photo-btn:focus-visible img { transform: scale(1.03); }
+.photo-large { max-height: 70vh; object-fit: contain; background: var(--c-navy-950); }
+.text-bg-secondary { background-color: var(--color-surface-2) !important; color: var(--color-text) !important; }
+.accordion { --bs-accordion-bg: var(--color-surface-2); --bs-accordion-border-color: var(--color-border); --bs-accordion-btn-color: var(--color-text);
+             --bs-accordion-active-bg: var(--c-navy-900); --bs-accordion-active-color: #fff; --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color); }
+.accordion-button { font-weight: 700; }
+
+/* ---------- 18. NÁSTENKA ---------- */
+.kiosk-main { min-height: 100vh; }
+.kiosk-head { background: var(--color-chrome); padding: 1.5rem 0; }
+.kiosk-clock { font-size: clamp(3rem, 7vw, 5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.kiosk-card { height: 100%; text-align: center; background: var(--color-surface); border: 2px solid var(--color-me); border-radius: var(--r-lg); padding: 1.25rem; display: flex; flex-direction: column; }
+.kiosk-card .btn { margin-top: auto; }
+.kiosk-task { width: 96px; height: 96px; margin: 0 auto; display: grid; place-items: center; font-size: 3.2rem; border-radius: var(--r-lg); background: var(--color-surface-2); }
+.kiosk-date { width: 72px; height: 72px; border-radius: var(--r-md); background: var(--color-me); color: var(--c-ink); display: grid; place-content: center; text-align: center; line-height: 1.05; }
+.kiosk-date b { font-size: 1.8rem; font-weight: 800; }
+.kiosk-date small { font-weight: 800; }
+.member-chip[data-member="all"], .kiosk-date[data-member="all"] { --color-me: #c3cdf2; }
+.icon-only { width: 48px; height: 48px; padding: 0; }
+
+/* ---------- 19. TLAČ ---------- */
+@media print {
+  .navbar, .site-footer, .breadcrumb, .page-head .btn, #addItem, #oblubene, .toast-container, [data-del] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .widget, .list-group-item { background: #fff !important; color: #000 !important; }
+  .col-lg-7 { width: 100% !important; }
+}
+
+/* ---------- 20. MOBILNÉ DOLADENIE ---------- */
+.kpi-value { font-size: clamp(1.35rem, 5vw, 2.4rem); }
+@media (max-width: 575.98px) {
+  .trend { white-space: normal; }
+  #addItem .input-group { flex-wrap: wrap; gap: .5rem; }
+  #addItem .input-group > * { border-radius: var(--r-md) !important; margin-left: 0 !important; }
+  #addItem .input-group-text { display: none; }
+  #addItem #itemName { flex: 1 1 100%; }
+  #addItem #itemQty, #addItem #itemCat { flex: 1 1 35%; }
+  .day-pills .nav-link { min-width: 44px; min-height: 44px; }
+}
+.fc .fc-daygrid-day-number { color: #fff; }
+.fc .fc-day-other .fc-daygrid-day-top { opacity: 1; }
+.fc .fc-day-other .fc-daygrid-day-number { color: var(--color-text-muted); font-weight: 600; }

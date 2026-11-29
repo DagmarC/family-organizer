@@ -1,0 +1,160 @@
+  <!-- ============ HLAVIČKA STRÁNKY ============ -->
+  <header class="page-head d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <h1>Dobrý deň, <span data-me-name>Daška</span> <span aria-hidden="true">👋</span></h1>
+      <p>Všetko dôležité pre vašu rodinu na jednom mieste.</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="date-pill d-none d-sm-inline-block" data-today>Štvrtok 18. júna 2026</span>
+      <a href="nastenka.html" class="btn btn-sm btn-outline-primary d-none d-md-inline-flex align-items-center gap-1"><i class="bi bi-tablet-landscape" aria-hidden="true"></i>Režim nástenky</a>
+    </div>
+  </header>
+
+  <!-- ============ CAROUSEL ============ -->
+  <section id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="7000" aria-label="Novinky rodiny" aria-roledescription="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Snímka 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Snímka 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Snímka 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="img/slide-1.jpg" alt="Rodina na prechádzke v lese">
+        <div class="carousel-caption">
+          <span class="badge-me">Náš spoločný čas</span>
+          <h2>V sobotu spolu do prírody</h2>
+          <p class="mb-3">20. júna o 09:00 · Hrad Devín<span class="d-none d-md-inline"> · Nezabudnite na desiatu a dobrú náladu.</span></p>
+          <button type="button" class="btn btn-primary px-4 d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#eventModal" data-event="featured">
+            Pozrieť akciu <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/slide-2.jpg" alt="Spoločné varenie v kuchyni">
+        <div class="carousel-caption">
+          <span class="badge-me" style="background:var(--color-warning)">Spoločný nákup</span>
+          <h2>Čo dobré si spolu uvaríme?</h2>
+          <p class="mb-3"><span data-kpi="shopping">8</span> položiek čaká na našom zozname.</p>
+          <a href="nakupy.html" class="btn btn-outline-primary px-4 d-none d-sm-inline-block"><i class="bi bi-cart"></i> Otvoriť nákupný zoznam</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/slide-3.jpg" alt="Dieťa upratuje hračky">
+        <div class="carousel-caption">
+          <span class="badge-me" style="background:var(--color-success)">Malé víťazstvá</span>
+          <h2 data-kpi="leader">Riško má 18 hviezdičiek!</h2>
+          <p class="mb-3">Každá malá pomoc robí veľký rozdiel.</p>
+          <a href="domace-prace.html#body" class="btn btn-success px-4 d-none d-sm-inline-block"><i class="bi bi-star"></i> Rebríček</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Predchádzajúca</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Ďalšia</span>
+    </button>
+    <span class="carousel-counter" aria-hidden="true">01 / 03</span>
+  </section>
+
+  <!-- ============ RIADOK 1 ============ -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <section class="widget" aria-labelledby="w-ulohy">
+        <h2 class="widget-title" id="w-ulohy">Úlohy tento týždeň</h2>
+        <p class="widget-sub">Každá pomoc sa počíta.</p>
+        <div id="weekRings" class="d-flex justify-content-between gap-2"></div>
+      </section>
+    </div>
+
+    <div class="col-lg-4">
+      <section class="widget" aria-labelledby="w-akcie">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h2 class="widget-title" id="w-akcie">Najbližšie akcie</h2>
+          <a href="kalendar.html" class="small fw-bold text-decoration-none">Všetky <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <ul id="eventList" class="list-unstyled d-grid gap-2 mb-0"></ul>
+      </section>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="row g-4 h-100">
+        <div class="col-6 col-lg-12">
+          <section class="widget" aria-label="Výdavky mesiaca">
+            <div class="kpi-label">Výdavky mesiaca</div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1">
+              <span class="kpi-value" data-kpi="expenses">0 Kč</span>
+              <span class="trend trend-up" data-kpi="trend">8 % menej</span>
+            </div>
+          </section>
+        </div>
+        <div class="col-6 col-lg-12">
+          <a href="nakupy.html" class="widget d-block text-reset text-decoration-none" aria-label="Nákupný zoznam">
+            <div class="kpi-label">Nákupný zoznam</div>
+            <div class="kpi-value mt-1"><span data-kpi="shopping">8</span> <span class="fs-4">položiek</span></div>
+            <div class="small text-body-secondary mt-1"><span data-kpi="shopping-cart">2</span> už sú v košíku <i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RIADOK 2 ============ -->
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <section class="widget" aria-labelledby="w-hviezdy">
+        <h2 class="widget-title" id="w-hviezdy">Hviezdičky týždňa</h2>
+        <p class="widget-sub">Malí aj veľkí hrdinovia domácnosti</p>
+        <ul id="rankList" class="list-unstyled d-grid gap-3 mb-0"></ul>
+      </section>
+    </div>
+
+    <div class="col-md-7 col-lg-5 d-none d-md-block">
+      <section class="widget" aria-labelledby="w-vydavky">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <h2 class="widget-title mb-1" id="w-vydavky">Výdavky v <span data-month-locative>júni</span></h2>
+            <p class="widget-sub mt-0">Kumulatívne od začiatku mesiaca, oproti rovnakému obdobiu minulého mesiaca.</p>
+          </div>
+          <span class="trend trend-up" data-kpi="trend">8 % menej</span>
+        </div>
+        <div class="chart-box"><canvas id="expensesChart" aria-label="Graf kumulatívnych výdavkov v tomto mesiaci" role="img"></canvas></div>
+      </section>
+    </div>
+
+    <div class="col-md-5 col-lg-3 d-none d-md-block">
+      <section class="widget win-card d-flex flex-column" aria-labelledby="w-vitazstva">
+        <span class="badge-success align-self-start"><i class="bi bi-check-lg"></i> Malé víťazstvá</span>
+        <h3 class="my-3" id="w-vitazstva">Spolu sme tento týždeň zvládli <span data-kpi="chores-done">22</span> úloh!</h3>
+        <p class="text-body-secondary">Ďakujeme za každú pomoc. Ste skvelý tím.</p>
+        <a href="domace-prace.html" class="fw-bold text-decoration-none mt-auto">Pozrieť domáce práce <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </section>
+    </div>
+  </div>
+
+<!-- ============ MODAL: DETAIL AKCIE ============ -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content event-modal">
+      <div class="modal-header border-0 pb-0">
+        <span class="text-uppercase small fw-bold text-body-secondary" id="eventModalLabel">Detail udalosti</span>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <h2 class="fw-bolder mb-2" id="eventModalTitle">Rodinný výlet</h2>
+        <span class="badge-me mb-3 d-inline-block">Spoločný čas</span>
+        <ul class="list-unstyled d-grid gap-2 mb-3">
+          <li><i class="bi bi-calendar-event me-2"></i><span id="eventModalDate" class="fw-bold">Sobota, 20. júna 2026</span></li>
+          <li><i class="bi bi-clock me-2"></i><span id="eventModalTime">09:00 – 16:00</span></li>
+          <li><i class="bi bi-geo-alt me-2"></i><span id="eventModalPlace">Hrad Devín</span></li>
+        </ul>
+        <p id="eventModalNote" class="text-body-secondary">Zbalíme si desiatu, vodu a pršiplášte.</p>
+        <div id="eventModalPeople" class="d-flex gap-2"></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Zavrieť</button>
+        <a href="kalendar.html" class="btn btn-primary"><i class="bi bi-pencil"></i> Upraviť udalosť</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+  <header class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1>Nákupy</h1>
+      <p>Čo dobré si spolu uvaríme? Odškrtni, čo už máš v košíku.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-primary" id="printList"><i class="bi bi-printer" aria-hidden="true"></i> Vytlačiť</button>
+      <button type="button" class="btn btn-danger" id="clearDone"><i class="bi bi-trash" aria-hidden="true"></i> Odstrániť kúpené</button>
+    </div>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <section class="widget" aria-labelledby="listTitle">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h2 class="widget-title mb-0" id="listTitle">Aktuálny zoznam</h2>
+          <span class="small text-body-secondary" id="listCount" aria-live="polite">0 položiek</span>
+        </div>
+
+        <form id="addItem" class="mb-3" novalidate>
+          <label for="itemName" class="visually-hidden">Nová položka</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text"><i class="bi bi-cart-plus" aria-hidden="true"></i></span>
+            <input type="text" class="form-control" id="itemName" placeholder="Čo treba kúpiť?" required maxlength="40" autocomplete="off" list="favoritesList">
+            <input type="text" class="form-control qty-input" id="itemQty" placeholder="Množstvo" aria-label="Množstvo" maxlength="12">
+            <select class="form-select cat-select" id="itemCat" aria-label="Kategória"></select>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg" aria-hidden="true"></i><span class="d-none d-sm-inline"> Pridať</span></button>
+            <div class="invalid-feedback">Napíš, čo treba kúpiť.</div>
+          </div>
+          <datalist id="favoritesList"></datalist>
+        </form>
+
+        <div id="shoppingList"></div>
+      </section>
+    </div>
+
+    <div class="col-lg-5 d-flex flex-column gap-4">
+      <section class="widget" id="oblubene" aria-labelledby="favTitle">
+        <h2 class="widget-title" id="favTitle">Obľúbené položky</h2>
+        <p class="widget-sub mt-0">Klikni a pridá sa do zoznamu.</p>
+        <div class="d-flex flex-wrap gap-2" id="favoriteChips"></div>
+      </section>
+
+      <section class="widget" id="jedalnicek" aria-labelledby="mealTitle">
+        <h2 class="widget-title" id="mealTitle">Jedálniček na týždeň</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <caption class="visually-hidden">Obedy a večere na celý týždeň</caption>
+            <thead><tr><th scope="col">Deň</th><th scope="col">Obed</th><th scope="col">Večera</th></tr></thead>
+            <tbody id="mealPlan"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>

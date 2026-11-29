@@ -1,0 +1,130 @@
+  <header class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <div>
+      <h1>Domáce práce</h1>
+      <p>Malé úlohy, veľká pomoc. Úlohu si vezmeš kliknutím na „Beriem si“.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-primary" id="autoAssign" data-bs-toggle="tooltip" data-bs-title="Voľné úlohy zvyšku týždňa rozdelí rovnomerne medzi všetkých">
+        <i class="bi bi-shuffle" aria-hidden="true"></i> Rozdeliť voľné úlohy
+      </button>
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#choreModal"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nová úloha</button>
+    </div>
+  </header>
+
+  <ul class="nav nav-tabs mb-4" id="choreTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-rozpis" data-bs-toggle="tab" data-bs-target="#pane-rozpis" type="button" role="tab" aria-controls="pane-rozpis" aria-selected="true"><i class="bi bi-calendar-week" aria-hidden="true"></i> Rozpis týždňa</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-body" data-bs-toggle="tab" data-bs-target="#pane-body" type="button" role="tab" aria-controls="pane-body" aria-selected="false"><i class="bi bi-star" aria-hidden="true"></i> Body a odmeny</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-historia" data-bs-toggle="tab" data-bs-target="#pane-historia" type="button" role="tab" aria-controls="pane-historia" aria-selected="false"><i class="bi bi-bar-chart" aria-hidden="true"></i> História</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- ROZPIS TÝŽDŇA -->
+    <div class="tab-pane fade show active" id="pane-rozpis" role="tabpanel" aria-labelledby="tab-rozpis" tabindex="0">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="nav nav-pills day-pills mb-3" id="dayPills" role="group" aria-label="Deň v týždni"></div>
+          <h2 class="section-title" id="dayTitle">Dnes</h2>
+          <div class="row row-cols-1 row-cols-md-2 g-3" id="choreList" aria-live="polite"></div>
+        </div>
+        <aside class="col-lg-4 d-flex flex-column gap-4">
+          <section class="widget text-center" aria-labelledby="myTitle">
+            <h2 class="widget-title" id="myTitle">Môj týždeň</h2>
+            <div class="ring ring-xl mx-auto" id="myRing" style="--value:0" role="img" aria-label="Moje splnené úlohy">
+              <span><span class="ring-value d-block" id="myPct">0 %</span><span class="ring-label" id="myCount">0 / 0 úloh</span></span>
+            </div>
+            <p class="mt-3 mb-0"><span class="fw-bold" id="myStars">0</span> ★ tento týždeň · <span data-me-name>Daška</span></p>
+          </section>
+          <section class="widget" aria-labelledby="rankTitle">
+            <h2 class="widget-title" id="rankTitle">Hviezdičky týždňa</h2>
+            <ul id="rankList" class="list-unstyled d-grid gap-3 mb-0"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <!-- BODY A ODMENY -->
+    <div class="tab-pane fade" id="pane-body" role="tabpanel" aria-labelledby="tab-body" tabindex="0">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 mb-4" id="starCards"></div>
+      <section class="widget" aria-labelledby="rewardsTitle">
+        <h2 class="widget-title" id="rewardsTitle">Odmeny</h2>
+        <p class="widget-sub mt-0">Hviezdičky sa sčítajú za celú rodinu. Odmenu si užijeme spolu.</p>
+        <div class="row g-3" id="rewardList"></div>
+      </section>
+    </div>
+
+    <!-- HISTÓRIA -->
+    <div class="tab-pane fade" id="pane-historia" role="tabpanel" aria-labelledby="tab-historia" tabindex="0">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <section class="widget" aria-labelledby="histTitle">
+            <h2 class="widget-title mb-1" id="histTitle">Splnené úlohy po dňoch</h2>
+            <p class="widget-sub mt-0">Aktuálny týždeň, podľa členov</p>
+            <div class="chart-box chart-box-lg"><canvas id="historyChart" role="img" aria-label="Stĺpcový graf splnených úloh po dňoch a členoch"></canvas></div>
+          </section>
+        </div>
+        <div class="col-lg-4">
+          <section class="widget" aria-labelledby="doneTitle">
+            <h2 class="widget-title" id="doneTitle">Naposledy splnené</h2>
+            <ul class="list-group list-group-flush" id="doneList"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVÁ ÚLOHA -->
+  <div class="modal fade" id="choreModal" tabindex="-1" aria-labelledby="choreModalTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content needs-validation" id="choreForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="choreModalTitle"><i class="bi bi-plus-square" aria-hidden="true"></i> Nová domáca úloha</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+        </div>
+        <div class="modal-body d-grid gap-3">
+          <div class="row g-2">
+            <div class="col-3">
+              <label for="chIcon" class="form-label">Ikona</label>
+              <select class="form-select fs-4 py-1" id="chIcon">
+                <option>🧽</option><option>🐕</option><option>🚗</option><option>🍳</option><option>🪟</option><option>👕</option><option>📚</option><option>🌳</option>
+              </select>
+            </div>
+            <div class="col-9">
+              <label for="chName" class="form-label">Názov úlohy</label>
+              <input type="text" class="form-control" id="chName" required maxlength="30" placeholder="Umyť okná">
+              <div class="invalid-feedback">Napíš názov úlohy.</div>
+            </div>
+          </div>
+          <fieldset>
+            <legend class="form-label fs-6">Odmena</legend>
+            <div class="btn-group" role="group" aria-label="Počet hviezdičiek">
+              <input type="radio" class="btn-check" name="chStars" id="chS1" value="1"><label class="btn btn-outline-primary" for="chS1">1 ★</label>
+              <input type="radio" class="btn-check" name="chStars" id="chS2" value="2" checked><label class="btn btn-outline-primary" for="chS2">2 ★</label>
+              <input type="radio" class="btn-check" name="chStars" id="chS3" value="3"><label class="btn btn-outline-primary" for="chS3">3 ★</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="form-label fs-6">Dni</legend>
+            <div class="d-flex flex-wrap gap-1" id="chDays"></div>
+            <div class="invalid-feedback d-none" id="chDaysError">Vyber aspoň jeden deň.</div>
+          </fieldset>
+          <div>
+            <label for="chOwner" class="form-label">Kto ju zvyčajne robí</label>
+            <select class="form-select" id="chOwner">
+              <option value="">Nikto – voľná úloha</option>
+              <option value="daska">Daška</option><option value="vlada">Vláďa</option><option value="risko">Riško</option><option value="samik">Samík</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Zrušiť</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Pridať úlohu</button>
+        </div>
+      </form>
+    </div>
+  </div>

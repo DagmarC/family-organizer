@@ -1,0 +1,40 @@
+  <header class="page-head mb-4">
+    <h1>Škola a krúžky</h1>
+    <p>Oznamy zo školy a škôlky, krúžky a rozvrh pre každého člena rodiny.</p>
+  </header>
+
+  <section class="widget mb-4" aria-labelledby="noticeTitle">
+    <h2 class="widget-title" id="noticeTitle">Oznamy podľa člena</h2>
+    <ul class="nav nav-tabs mb-3" id="memberTabs" role="tablist"></ul>
+    <div class="tab-content" id="memberPanes"></div>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-lg-8" id="kruzky">
+      <section class="widget" aria-labelledby="clubTitle">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+          <h2 class="widget-title" id="clubTitle">Krúžky a rozvrh</h2>
+          <span class="small text-body-secondary">Mesačne spolu <b class="text-body" id="clubTotal">0 Kč</b></span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">Týždenný rozvrh krúžkov všetkých členov</caption>
+            <thead>
+              <tr><th scope="col">Deň</th><th scope="col">Krúžok</th><th scope="col">Člen</th><th scope="col">Čas</th><th scope="col">Miesto</th><th scope="col" class="text-end">Cena / mesiac</th></tr>
+            </thead>
+            <tbody id="clubTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div class="col-lg-4">
+      <section class="widget d-flex flex-column" aria-labelledby="photoTitle">
+        <h2 class="widget-title" id="photoTitle">Fotky zo škôlky</h2>
+        <p class="text-body-secondary">Fotky z akcií škôlky a školy nájdete v galérii. Neskôr sa budú načítavať priamo zo škôlkovej aplikácie.</p>
+        <div class="d-flex flex-wrap gap-2 mt-auto">
+          <a href="galeria.html#skolka" class="btn btn-primary"><i class="bi bi-images" aria-hidden="true"></i> Otvoriť galériu</a>
+          <a href="kalendar.html" class="btn btn-link">Školské akcie v kalendári <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,114 @@
+  <header class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1>Spoločné plány, viac zážitkov</h1>
+      <p>Všetko dôležité na jednom mieste. Nikto nič nezmešká.</p>
+    </div>
+    <button type="button" class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#addEvent" aria-controls="addEvent">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Pridať udalosť
+    </button>
+  </header>
+
+  <div class="row g-4">
+    <aside class="col-lg-3">
+      <div class="widget">
+        <h2 class="widget-title mb-1">Moje kalendáre</h2>
+        <p class="widget-sub mt-0">Zobraziť udalosti pre</p>
+        <div class="d-grid gap-2" id="calendarFilters"></div>
+        <hr>
+        <div class="kpi-label">Tento mesiac</div>
+        <div class="kpi-value my-1" id="monthCount">0</div>
+        <div class="small text-body-secondary">spoločných plánov</div>
+        <div class="tip-card mt-4">
+          <i class="bi bi-calendar-heart fs-3" aria-hidden="true"></i>
+          <h3 class="h6 fw-bolder mt-2">Máme sa na čo tešiť!</h3>
+          <p class="small mb-0" id="nextFamilyEvent">V sobotu nás čaká výlet.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="col-lg-9">
+      <section class="widget" aria-label="Kalendár">
+        <div id="calendar"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: DETAIL UDALOSTI -->
+  <div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalTitle">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content event-modal">
+        <div class="modal-header border-0 pb-0">
+          <span class="text-uppercase small fw-bold text-body-secondary">Detail udalosti</span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <h2 class="fw-bolder mb-2" id="eventModalTitle">Udalosť</h2>
+          <span class="member-chip mb-3" id="eventModalChip">Člen</span>
+          <ul class="list-unstyled d-grid gap-2 my-3">
+            <li><i class="bi bi-calendar-event me-2" aria-hidden="true"></i><span id="eventModalDate" class="fw-bold"></span></li>
+            <li><i class="bi bi-clock me-2" aria-hidden="true"></i><span id="eventModalTime"></span></li>
+            <li><i class="bi bi-geo-alt me-2" aria-hidden="true"></i><span id="eventModalPlace"></span></li>
+          </ul>
+          <p id="eventModalNote" class="text-body-secondary"></p>
+          <div id="eventModalPeople" class="d-flex gap-2"></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Zavrieť</button>
+          <button type="button" class="btn btn-danger d-none" id="eventDelete"><i class="bi bi-trash" aria-hidden="true"></i> Zmazať</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFCANVAS: PRIDAŤ UDALOSŤ -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="addEvent" aria-labelledby="addEventTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="addEventTitle">Nová udalosť</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zavrieť"></button>
+    </div>
+    <div class="offcanvas-body">
+      <form id="eventForm" class="needs-validation d-grid gap-3" novalidate>
+        <div>
+          <label for="evTitle" class="form-label">Názov</label>
+          <input type="text" class="form-control" id="evTitle" required maxlength="40" placeholder="Narodeniny u babky">
+          <div class="invalid-feedback">Daj udalosti názov.</div>
+        </div>
+        <div class="row g-2">
+          <div class="col-6">
+            <label for="evDate" class="form-label">Dátum</label>
+            <input type="date" class="form-control" id="evDate" required>
+          </div>
+          <div class="col-3">
+            <label for="evTime" class="form-label">Od</label>
+            <input type="time" class="form-control" id="evTime" required value="10:00">
+          </div>
+          <div class="col-3">
+            <label for="evEnd" class="form-label">Do</label>
+            <input type="time" class="form-control" id="evEnd" required value="11:00">
+          </div>
+        </div>
+        <div>
+          <label for="evPlace" class="form-label">Miesto</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+            <input type="text" class="form-control" id="evPlace" placeholder="Záhrada u babky">
+          </div>
+        </div>
+        <div>
+          <label for="evMember" class="form-label">Pre koho</label>
+          <select class="form-select" id="evMember">
+            <option value="all">Všetci</option>
+            <option value="daska">Daška</option>
+            <option value="vlada">Vláďa</option>
+            <option value="risko">Riško</option>
+            <option value="samik">Samík</option>
+          </select>
+        </div>
+        <div>
+          <label for="evNote" class="form-label">Poznámka</label>
+          <textarea class="form-control" id="evNote" rows="3" maxlength="160"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Uložiť udalosť</button>
+      </form>
+    </div>
+  </div>
