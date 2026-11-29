@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="col">
         <figure class="card photo-card h-100 mb-0">
           <button type="button" class="photo-btn" data-i="${i}" aria-label="Zväčšiť fotku: ${escapeHtml(p.title)}">
-            <img src="${p.img}" class="card-img-top" alt="${escapeHtml(p.title)} – ${escapeHtml(p.text)}" loading="lazy" width="800" height="560">
+            <img src="${p.img}" class="card-img-top" alt="${escapeHtml(p.alt)}" loading="lazy" width="800" height="560">
           </button>
           <figcaption class="card-body">
             <div class="d-flex justify-content-between align-items-start gap-2">
@@ -30,7 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const p = shown[idx];
     $("#photoTitle").textContent = p.title;
     $("#photoImg").src = p.img;
-    $("#photoImg").alt = `${p.title} – ${p.text}`;
+    $("#photoImg").alt = p.alt;
+    $("#photoCredit").innerHTML = `Foto: ${escapeHtml(p.credit)} / <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>`;
     $("#photoText").textContent = p.text;
     $("#photoMeta").textContent = `${p.album} · ${shortDate(parseDate(p.date))} · ${idx + 1} / ${shown.length}`;
     modal.show();
@@ -44,6 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $$('input[name="album"]').forEach((r) => r.addEventListener("change", () => render(r.value)));
   // galeria.html#skolka otvorí rovno album Škôlka (odkaz z menu)
-  const preset = { "#skolka": "al-skolka", "#vylety": "al-vylety", "#doma": "al-doma", "#skola": "al-skola" }[location.hash];
+  const preset = { "#skolka": "al-skolka", "#skola": "al-skolka", "#vylety": "al-vylety", "#doma": "al-doma" }[location.hash];
   if (preset) { $("#" + preset).checked = true; render($("#" + preset).value); } else render("");
 });

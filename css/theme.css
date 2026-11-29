@@ -474,10 +474,10 @@ select[multiple].form-select { background-image: none; }
 .chore[data-state="claimed"] .chore-tile { background: var(--c-navy-900); }
 .chore-name { font-size: 1.05rem; font-weight: 800; margin: 0; }
 .min-w-0 { min-width: 0; }
-.day-pills { gap: .4rem; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .25rem; }
+.day-pills { gap: .5rem; flex-wrap: nowrap; overflow-x: auto; padding: 10px 10px .25rem 0; scrollbar-width: thin; }
 .day-pills .nav-link { position: relative; min-width: 52px; min-height: 52px; border-radius: 50%; background: var(--color-surface); color: var(--color-text); font-weight: 800; padding: 0; }
 .day-pills .nav-link.active { background: var(--color-me); color: var(--c-ink); }
-.badge-dot { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--color-warning); color: var(--c-ink); font-size: .7rem; line-height: 20px; }
+.badge-dot { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--color-warning); color: var(--c-ink); font-size: .72rem; font-weight: 800; line-height: 22px; box-shadow: 0 0 0 3px var(--color-bg); }
 .ring-xl { --size: 140px !important; }
 .ring-xl .ring-value { font-size: 1.6rem; }
 .ring-label { display: block; font-size: .8rem; color: var(--color-text-muted); }
@@ -556,3 +556,22 @@ select[multiple].form-select { background-image: none; }
 .fc .fc-daygrid-day-number { color: #fff; }
 .fc .fc-day-other .fc-daygrid-day-top { opacity: 1; }
 .fc .fc-day-other .fc-daygrid-day-number { color: var(--color-text-muted); font-weight: 600; }
+@media (max-width: 575.98px) {
+  .nav-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .nav-tabs .nav-link { white-space: nowrap; }
+}
+
+/* Pill tlačidlo vedľa dátumu (Režim nástenky) – rovnaký tvar ako date-pill */
+.date-pill { display: inline-flex; align-items: center; min-height: 40px; }
+.pill-btn {
+  align-items: center; gap: .5rem; min-height: 40px; padding: .35rem .5rem .35rem 1rem;
+  border-radius: var(--r-pill); background: var(--color-me); color: var(--c-ink);
+  font-weight: 800; font-size: .85rem; text-decoration: none; white-space: nowrap;
+  transition: filter .15s ease, transform .15s ease;
+}
+.pill-btn .bi-display { font-size: 1rem; }
+.pill-btn .pill-arrow { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c-ink); color: var(--color-me); font-size: .8rem; }
+.pill-btn:hover, .pill-btn:focus-visible { color: var(--c-ink); filter: brightness(1.08); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .pill-btn { transition: none; } .pill-btn:hover { transform: none; } }
+.btn-on-photo { --bs-btn-bg: rgba(15, 29, 71, .55); --bs-btn-color: #fff; --bs-btn-border-color: #fff; backdrop-filter: blur(2px); }
+.carousel-caption h2, .carousel-caption p { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }

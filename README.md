@@ -77,5 +77,6 @@ Stačí otvoriť `index.html` v prehliadači (potrebný je internet kvôli CDN).
 ## Poznámky
 
 - Všetky dáta sú vymyslené (demo). Dátum „dnes“ je v demo dátach pevne 18. 6. 2026, aby k sebe sedeli akcie, úlohy aj transakcie.
-- Obrázky v `img/` sú dočasné náhrady. Fotky: [Pexels](https://www.pexels.com/license/), použitie povolené licenciou.
+- Fotky sú z [Pexels](https://www.pexels.com/license/) (bezplatná licencia, použitie na webe povolené), orezané a zmenšené:
+  Luke Miller (lesná cesta), ayyeee ayyeee (pláž), FreeStockPro (prechádzka), Quang Nguyen Vinh (hory), Pexels foto ID 8653916 (chodník).
 - Obnovenie demo dát: Môj profil → Nastavenia → Obnoviť demo dáta.

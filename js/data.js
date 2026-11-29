@@ -28,7 +28,8 @@ window.FO_DATA = {
     { date: "2026-06-19", time: "17:00", end: "18:30", title: "Rodičovské združenie", place: "Základná škola", member: "vlada", note: "Triedna učiteľka chce prebrať výlet na konci roka." },
     { date: "2026-06-20", time: "09:00", end: "16:00", title: "Rodinný výlet", place: "Hrad Devín", member: "all", note: "Zbalíme si desiatu, vodu a pršiplášte. Stretávame sa o 8:45 pri aute." },
     { date: "2026-06-24", time: "10:00", end: "11:00", title: "Fotografovanie v škole", place: "Základná škola", member: "risko", note: "Biele tričko." },
-    { date: "2026-06-27", time: "14:00", end: "18:00", title: "Narodeninová oslava", place: "Záhrada u babky", member: "all", note: "Darček je kúpený, treba ho zabaliť." }
+    { date: "2026-06-27", time: "14:00", end: "18:00", title: "Narodeninová oslava", place: "Záhrada u babky", member: "all", note: "Darček je kúpený, treba ho zabaliť." },
+    { date: "2026-07-18", time: "06:00", end: "20:00", title: "Odchod na dovolenku k moru", place: "Doma", member: "all", note: "18. – 25. júla. Plavky, krémy, nafukovacie koleso a dobrá nálada." }
   ],
 
   /* ---------- Domáce práce ----------
@@ -106,15 +107,11 @@ window.FO_DATA = {
 
   /* ---------- Galéria ---------- */
   gallery: [
-    { img: "img/galeria-1.jpg", title: "Výlet na bicykloch", album: "Výlety", date: "2026-06-06", text: "Prvý dlhší výlet, Samík zvládol 12 km." },
-    { img: "img/galeria-2.jpg", title: "Besiedka v škôlke", album: "Škôlka", date: "2026-06-12", text: "Trieda Slniečka a ich letná pesnička." },
-    { img: "img/galeria-3.jpg", title: "Pečenie bábovky", album: "Doma", date: "2026-05-30", text: "Riško vážil múku, Samík lízal varešku." },
-    { img: "img/galeria-4.jpg", title: "Hrad Devín", album: "Výlety", date: "2026-05-23", text: "Prieskum hradu pred rodinným výletom." },
-    { img: "img/galeria-5.jpg", title: "Pyžamový deň", album: "Škôlka", date: "2026-06-05", text: "Fotka zo škôlkovej aplikácie." },
-    { img: "img/galeria-6.jpg", title: "Záhrada", album: "Doma", date: "2026-05-16", text: "Zasadili sme paradajky a bylinky." },
-    { img: "img/galeria-7.jpg", title: "Koncert ZUŠ", album: "Škola", date: "2026-05-28", text: "Riškov prvý verejný klavírny koncert." },
-    { img: "img/galeria-8.jpg", title: "Pri rieke", album: "Výlety", date: "2026-05-09", text: "Púšťanie lodičiek na rieke." },
-    { img: "img/galeria-9.jpg", title: "Športový deň", album: "Škola", date: "2026-06-02", text: "Beh vo vreci a skok do diaľky." }
+    { img: "img/galeria-cesta-lesom.jpg", title: "Cesta na hory", album: "Výlety", date: "2026-06-06", text: "Ranná hmla nad lesom cestou na víkendový výlet.", alt: "Cesta cez hmlistý ihličnatý les s jesennými stromami", credit: "Luke Miller" },
+    { img: "img/galeria-more.jpg", title: "Večer pri mori", album: "Výlety", date: "2026-05-30", text: "Skákanie cez vlny pri západe slnka.", alt: "Silueta dievčaťa skákajúceho na pláži pri západe slnka", credit: "ayyeee ayyeee" },
+    { img: "img/galeria-chodnik.jpg", title: "Večer za domom", album: "Doma", date: "2026-06-12", text: "Krátka prechádzka po drevenom chodníku pred spaním.", alt: "Dieťa v šiltovke beží po drevenom chodníku pri západe slnka", credit: "Pexels (ID 8653916)" },
+    { img: "img/galeria-prechadzka.jpg", title: "Prechádzka nad mestom", album: "Výlety", date: "2026-05-16", text: "Mama so synom cestou k vyhliadke nad morom.", alt: "Žena drží za ruku chlapca na chodníku s palmami a výhľadom na more", credit: "FreeStockPro" },
+    { img: "img/galeria-hory.jpg", title: "Výlet do hôr so škôlkou", album: "Škola a škôlka", date: "2026-06-02", text: "Spoločná fotka na vrchole – najviac sa tešili na desiatu.", alt: "Skupina detí a dvaja dospelí pri veľkom kameni na zelenom kopci nad údolím", credit: "Quang Nguyen Vinh" }
   ],
 
   /* ---------- Financie ---------- */
