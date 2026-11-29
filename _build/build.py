@@ -176,6 +176,16 @@ def page(cfg):
 '''
 
 
+def bust_cache(html):
+    """Pridá ?v=<hash> k lokálnym CSS/JS, aby prehliadač po zmene nepoužil starú verziu z cache."""
+    import hashlib, re
+    def ver(m):
+        path = OUT / m.group(2)
+        h = hashlib.md5(path.read_bytes()).hexdigest()[:8] if path.exists() else "0"
+        return f'{m.group(1)}="{m.group(2)}?v={h}"'
+    return re.sub(r'(href|src)="((?:css|js)/[^"?]+\.(?:css|js))"', ver, html)
+
+
 if __name__ == "__main__":
     import sys
     only = sys.argv[1:]
@@ -185,5 +195,5 @@ if __name__ == "__main__":
         if not (SRC / cfg["file"]).exists():
             print("chýba", cfg["file"])
             continue
-        (OUT / cfg["file"]).write_text(page(cfg), encoding="utf-8")
+        (OUT / cfg["file"]).write_text(bust_cache(page(cfg)), encoding="utf-8")
         print("ok", cfg["file"])
