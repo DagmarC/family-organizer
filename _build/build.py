@@ -72,14 +72,15 @@ def nav_html(active):
     members = "\n".join(
         f'          <li><button class="dropdown-item" type="button" data-switch-member="{mid}" aria-pressed="false"><span class="avatar avatar-sm avatar-outline" data-member="{mid}" aria-hidden="true">{name[0]}</span>{name}</button></li>'
         for mid, name in (("daska", "Daška"), ("vlada", "Vláďa"), ("risko", "Riško"), ("samik", "Samík")))
-    return f'''<nav class="navbar navbar-expand-lg sticky-top" aria-label="Hlavná navigácia">
+    return f'''<nav class="navbar navbar-expand-xl sticky-top" aria-label="Hlavná navigácia">
   <div class="container-xxl">
     <a class="navbar-brand brand-logo text-white" href="index.html">Family Organizer <span class="dot" aria-hidden="true">•</span></a>
 
-    <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-3">
+    <div class="d-flex align-items-center gap-1 order-xl-last ms-auto ms-xl-3">
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Otvoriť menu">
         <span class="navbar-toggler-icon"></span>
       </button>
+      <a class="icon-btn d-none d-sm-inline-grid" href="nastenka.html" aria-label="Režim nástenky" data-bs-toggle="tooltip" data-bs-title="Režim nástenky pre tablet"><i class="bi bi-display" aria-hidden="true"></i></a>
       <a class="icon-btn" href="skola.html" aria-label="Upozornenia: 2 nové oznamy" data-bs-toggle="tooltip" data-bs-title="2 nové oznamy zo školy"><i class="bi bi-bell" aria-hidden="true"></i></a>
       <div class="dropdown">
         <button class="avatar-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Môj účet a prepnutie člena">
@@ -99,7 +100,7 @@ def nav_html(active):
     </div>
 
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-lg-4 gap-lg-1">
+      <ul class="navbar-nav ms-xl-3">
 {chr(10).join(items)}
       </ul>
     </div>

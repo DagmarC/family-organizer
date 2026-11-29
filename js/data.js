@@ -107,11 +107,11 @@ window.FO_DATA = {
 
   /* ---------- Galéria ---------- */
   gallery: [
-    { img: "img/galeria-cesta-lesom.jpg", title: "Cesta na hory", album: "Výlety", date: "2026-06-06", text: "Ranná hmla nad lesom cestou na víkendový výlet.", alt: "Cesta cez hmlistý ihličnatý les s jesennými stromami", credit: "Luke Miller" },
-    { img: "img/galeria-more.jpg", title: "Večer pri mori", album: "Výlety", date: "2026-05-30", text: "Skákanie cez vlny pri západe slnka.", alt: "Silueta dievčaťa skákajúceho na pláži pri západe slnka", credit: "ayyeee ayyeee" },
-    { img: "img/galeria-chodnik.jpg", title: "Večer za domom", album: "Doma", date: "2026-06-12", text: "Krátka prechádzka po drevenom chodníku pred spaním.", alt: "Dieťa v šiltovke beží po drevenom chodníku pri západe slnka", credit: "Pexels (ID 8653916)" },
-    { img: "img/galeria-prechadzka.jpg", title: "Prechádzka nad mestom", album: "Výlety", date: "2026-05-16", text: "Mama so synom cestou k vyhliadke nad morom.", alt: "Žena drží za ruku chlapca na chodníku s palmami a výhľadom na more", credit: "FreeStockPro" },
-    { img: "img/galeria-hory.jpg", title: "Výlet do hôr so škôlkou", album: "Škola a škôlka", date: "2026-06-02", text: "Spoločná fotka na vrchole – najviac sa tešili na desiatu.", alt: "Skupina detí a dvaja dospelí pri veľkom kameni na zelenom kopci nad údolím", credit: "Quang Nguyen Vinh" }
+    { img: "img/galeria-cesta-lesom-sq.jpg", full: "img/galeria-cesta-lesom-full.jpg", shape: "big", title: "Cesta na hory", album: "Výlety", date: "2026-06-06", text: "Ranná hmla nad lesom cestou na víkendový výlet.", alt: "Cesta cez hmlistý ihličnatý les s jesennými stromami", credit: "Luke Miller" },
+    { img: "img/galeria-more.jpg", full: "img/galeria-more-full.jpg", shape: "", title: "Večer pri mori", album: "Výlety", date: "2026-05-30", text: "Skákanie cez vlny pri západe slnka.", alt: "Silueta dievčaťa skákajúceho na pláži pri západe slnka", credit: "ayyeee ayyeee" },
+    { img: "img/galeria-prechadzka-v.jpg", full: "img/galeria-prechadzka-full.jpg", shape: "tall", title: "Prechádzka nad mestom", album: "Výlety", date: "2026-05-16", text: "Mama so synom cestou k vyhliadke nad morom.", alt: "Žena drží za ruku chlapca na chodníku s palmami a výhľadom na more", credit: "FreeStockPro" },
+    { img: "img/galeria-chodnik.jpg", full: "img/galeria-chodnik-full.jpg", shape: "", title: "Večer za domom", album: "Doma", date: "2026-06-12", text: "Krátka prechádzka po drevenom chodníku pred spaním.", alt: "Dieťa v šiltovke beží po drevenom chodníku pri západe slnka", credit: "Pexels (ID 8653916)" },
+    { img: "img/galeria-hory-w.jpg", full: "img/galeria-hory-full.jpg", shape: "wide", title: "Výlet do hôr so škôlkou", album: "Škola a škôlka", date: "2026-06-02", text: "Spoločná fotka na vrchole – najviac sa tešili na desiatu.", alt: "Skupina detí a dvaja dospelí pri veľkom kameni na zelenom kopci nad údolím", credit: "Quang Nguyen Vinh" }
   ],
 
   /* ---------- Financie ---------- */
