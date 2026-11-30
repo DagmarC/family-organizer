@@ -34,7 +34,7 @@ NAV = [
 ]
 
 PAGES = [
-    dict(file="index.html", title="Prehľad", nav="prehlad", crumb=None, libs=["chart"], js="prehlad.js",
+    dict(file="index.html", title="Prehľad", nav="prehlad", crumb=None, libs=[], js="prehlad.js",
          desc="Rodinná nástenka – úlohy, akcie, nákupy a výdavky na jednom mieste."),
     dict(file="kalendar.html", title="Kalendár", nav="kalendar", crumb="Kalendár", libs=["fc"], js="kalendar.js",
          desc="Spoločný rodinný kalendár s akciami všetkých členov."),

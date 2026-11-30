@@ -52,13 +52,16 @@
     <span class="carousel-counter" aria-hidden="true">01 / 03</span>
   </section>
 
-  <!-- ============ RIADOK 1 ============ -->
-  <div class="row g-4 mb-4">
+  <!-- ============ HLAVNÝ RIADOK ============ -->
+  <div class="row g-4">
     <div class="col-lg-5">
-      <section class="widget" aria-labelledby="w-ulohy">
-        <h2 class="widget-title" id="w-ulohy">Úlohy tento týždeň</h2>
-        <p class="widget-sub">Každá pomoc sa počíta.</p>
-        <div id="weekRings" class="d-flex justify-content-between gap-2"></div>
+      <section class="widget" aria-labelledby="w-tyzden">
+        <div class="d-flex justify-content-between align-items-baseline gap-2">
+          <h2 class="widget-title" id="w-tyzden">Tento týždeň</h2>
+          <a href="domace-prace.html" class="small fw-bold text-decoration-none">Domáce práce <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="widget-sub">Splnené úlohy a hviezdičky, zoradené podľa hviezdičiek</p>
+        <ul id="weekList" class="list-unstyled d-grid gap-3 mb-0"></ul>
       </section>
     </div>
 
@@ -66,7 +69,7 @@
       <section class="widget" aria-labelledby="w-akcie">
         <div class="d-flex justify-content-between align-items-baseline">
           <h2 class="widget-title" id="w-akcie">Najbližšie akcie</h2>
-          <a href="kalendar.html" class="small fw-bold text-decoration-none">Všetky <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a href="kalendar.html" class="small fw-bold text-decoration-none">Kalendár <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
         <ul id="eventList" class="list-unstyled d-grid gap-2 mb-0"></ul>
       </section>
@@ -74,56 +77,26 @@
 
     <div class="col-lg-3">
       <div class="row g-4 h-100">
-        <div class="col-6 col-lg-12">
-          <section class="widget" aria-label="Výdavky mesiaca">
-            <div class="kpi-label">Výdavky mesiaca</div>
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1">
-              <span class="kpi-value" data-kpi="expenses">0 Kč</span>
-              <span class="trend trend-up" data-kpi="trend">8 % menej</span>
+        <div class="col-sm-6 col-lg-12">
+          <a href="financie.html#rozpocet" class="widget d-block text-reset text-decoration-none h-100" aria-labelledby="w-rozpocet">
+            <div class="kpi-label" id="w-rozpocet">Rozpočet mesiaca</div>
+            <div class="kpi-value mt-1" data-kpi="expenses">0 Kč</div>
+            <div class="small text-body-secondary">z plánu <span data-kpi="budget">0 Kč</span></div>
+            <div class="budget-track mt-3" role="img" data-kpi="budget-bar" aria-label="Čerpanie rozpočtu">
+              <span class="budget-fill"></span>
+              <span class="budget-today" title="Dnešný deň v mesiaci"></span>
             </div>
-          </section>
+            <div class="small mt-2" data-kpi="budget-note">—</div>
+          </a>
         </div>
-        <div class="col-6 col-lg-12">
-          <a href="nakupy.html" class="widget d-block text-reset text-decoration-none" aria-label="Nákupný zoznam">
+        <div class="col-sm-6 col-lg-12">
+          <a href="nakupy.html" class="widget d-block text-reset text-decoration-none h-100" aria-label="Nákupný zoznam">
             <div class="kpi-label">Nákupný zoznam</div>
-            <div class="kpi-value mt-1"><span data-kpi="shopping">8</span> <span class="fs-4">položiek</span></div>
+            <div class="kpi-value mt-1"><span data-kpi="shopping">8</span> <span class="fs-4 fw-bold">položiek</span></div>
             <div class="small text-body-secondary mt-1"><span data-kpi="shopping-cart">2</span> už sú v košíku <i class="bi bi-arrow-right" aria-hidden="true"></i></div>
           </a>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ============ RIADOK 2 ============ -->
-  <div class="row g-4">
-    <div class="col-lg-4">
-      <section class="widget" aria-labelledby="w-hviezdy">
-        <h2 class="widget-title" id="w-hviezdy">Hviezdičky týždňa</h2>
-        <p class="widget-sub">Malí aj veľkí hrdinovia domácnosti</p>
-        <ul id="rankList" class="list-unstyled d-grid gap-3 mb-0"></ul>
-      </section>
-    </div>
-
-    <div class="col-md-7 col-lg-5 d-none d-md-block">
-      <section class="widget" aria-labelledby="w-vydavky">
-        <div class="d-flex justify-content-between align-items-start gap-2">
-          <div>
-            <h2 class="widget-title mb-1" id="w-vydavky">Výdavky v <span data-month-locative>júni</span></h2>
-            <p class="widget-sub mt-0">Kumulatívne od začiatku mesiaca, oproti rovnakému obdobiu minulého mesiaca.</p>
-          </div>
-          <span class="trend trend-up" data-kpi="trend">8 % menej</span>
-        </div>
-        <div class="chart-box"><canvas id="expensesChart" aria-label="Graf kumulatívnych výdavkov v tomto mesiaci" role="img"></canvas></div>
-      </section>
-    </div>
-
-    <div class="col-md-5 col-lg-3 d-none d-md-block">
-      <section class="widget win-card d-flex flex-column" aria-labelledby="w-vitazstva">
-        <span class="badge-success align-self-start"><i class="bi bi-check-lg"></i> Malé víťazstvá</span>
-        <h3 class="my-3" id="w-vitazstva">Spolu sme tento týždeň zvládli <span data-kpi="chores-done">22</span> úloh!</h3>
-        <p class="text-body-secondary">Ďakujeme za každú pomoc. Ste skvelý tím.</p>
-        <a href="domace-prace.html" class="fw-bold text-decoration-none mt-auto">Pozrieť domáce práce <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-      </section>
     </div>
   </div>
 

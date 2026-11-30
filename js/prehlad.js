@@ -1,36 +1,36 @@
 /* Prehľad (index.html) */
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
-  const { D, $, $$, czk, parseDate, longDate, WEEKDAY_SHORT, memberIds, memberName, initial, chores, upcoming, finance, today, escapeHtml } = window.FO;
+  const { D, $, $$, czk, parseDate, longDate, WEEKDAY_SHORT, memberIds, memberName, initial, chores, upcoming, finance, today, escapeHtml, store } = window.FO;
 
-  /* Úlohy tento týždeň + hviezdičky + malé víťazstvá */
-  function renderChoreWidgets() {
+  /* ---------- Tento týždeň: úlohy + hviezdičky v jednom zozname ---------- */
+  function renderWeek() {
     const st = chores.stats();
-    $("#weekRings").innerHTML = memberIds.map((id) => `
-      <div class="text-center">
-        <div class="ring" data-member="${id}" style="--value:${st[id].pct}" role="img" aria-label="${memberName(id)}: splnených ${st[id].pct} % úloh">
-          <span class="ring-value">${st[id].pct} %</span>
+    const sorted = memberIds.slice().sort((a, b) => st[b].stars - st[a].stars || st[b].pct - st[a].pct);
+    $("#weekList").innerHTML = sorted.map((id) => {
+      const s = st[id];
+      return `
+      <li class="week-row">
+        <span class="ring ring-avatar" data-member="${id}" style="--value:${s.pct}" aria-hidden="true"><span>${initial(id)}</span></span>
+        <div class="min-w-0">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-bold">${memberName(id)}</span>
+            <span class="small text-body-secondary">${s.done} / ${s.assigned} úloh · ${s.pct} %</span>
+          </div>
+          <span class="rank-bar mt-1" role="img" aria-label="${memberName(id)}: splnených ${s.pct} % úloh">
+            <span style="--value:${s.pct}; --bar: var(--member-${id})"></span>
+          </span>
         </div>
-        <div class="ring-name">${memberName(id)}</div>
-      </div>`).join("");
-
-    const sorted = memberIds.map((id) => [id, st[id].stars]).sort((a, b) => b[1] - a[1]);
-    const max = Math.max(20, ...sorted.map((s) => s[1]));
-    $("#rankList").innerHTML = sorted.map(([id, n]) => `
-      <li class="rank-row">
-        <span class="avatar" data-member="${id}" aria-hidden="true">${initial(id)}</span>
-        <span class="fw-semibold">${memberName(id)}</span>
-        <span class="rank-bar" role="img" aria-label="${memberName(id)}: ${n} hviezdičiek"><span style="--value:${Math.round(n / max * 100)}; --bar: var(--member-${id})"></span></span>
-        <span class="rank-count">${n} ★</span>
-      </li>`).join("");
-    $$("[data-kpi='chores-done']").forEach((el) => (el.textContent = chores.totalDone()));
+        <span class="week-stars" aria-label="${s.stars} hviezdičiek">${s.stars}<i class="bi bi-star-fill" aria-hidden="true"></i></span>
+      </li>`;
+    }).join("");
     const leader = sorted[0];
-    $$("[data-kpi='leader']").forEach((el) => (el.textContent = `${memberName(leader[0])} má ${leader[1]} hviezdičiek!`));
+    $$("[data-kpi='leader']").forEach((el) => (el.textContent = `${memberName(leader)} má ${st[leader].stars} hviezdičiek!`));
   }
-  renderChoreWidgets();
-  document.addEventListener("fo:chores", renderChoreWidgets);
+  renderWeek();
+  document.addEventListener("fo:chores", renderWeek);
 
-  /* Najbližšie akcie */
+  /* ---------- Najbližšie akcie ---------- */
   const events = upcoming(3);
   $("#eventList").innerHTML = events.map((ev, i) => {
     const d = parseDate(ev.date);
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </li>`;
   }).join("");
 
-  /* Modal s detailom akcie */
+  /* ---------- Modal s detailom akcie ---------- */
   const featured = D.events.find((e) => e.title === "Rodinný výlet");
   $("#eventModal").addEventListener("show.bs.modal", (e) => {
     const idx = e.relatedTarget && e.relatedTarget.dataset.event;
@@ -62,61 +62,37 @@ document.addEventListener("DOMContentLoaded", () => {
       `<span class="avatar avatar-sm avatar-outline" data-member="${id}" title="${memberName(id)}">${initial(id)}</span>`).join("");
   });
 
-  /* KPI: výdavky a nákup */
-  const m = finance.monthTotals(finance.thisMonth);
-  const trend = finance.expenseTrendPct();
-  $$("[data-kpi='expenses']").forEach((el) => (el.textContent = czk(m.expenses)));
-  $$("[data-kpi='trend']").forEach((el) => {
-    el.innerHTML = `<i class="bi bi-caret-${trend <= 0 ? "down" : "up"}-fill"></i>${Math.abs(trend)} % ${trend <= 0 ? "menej" : "viac"}`;
-    el.classList.toggle("trend-up", trend <= 0);
-    el.classList.toggle("trend-down", trend > 0);
+  /* ---------- Rozpočet mesiaca: minuté vs. plán vs. dnešný deň ---------- */
+  const spent = finance.monthTotals(finance.thisMonth).expenses;
+  const plan = D.budget.reduce((s, b) => s + b.limit, 0);
+  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+  const elapsed = Math.round(today.getDate() / daysInMonth * 100);
+  const used = Math.round(spent / plan * 100);
+  $$("[data-kpi='expenses']").forEach((el) => (el.textContent = czk(spent)));
+  $$("[data-kpi='budget']").forEach((el) => (el.textContent = czk(plan)));
+  $$("[data-kpi='budget-bar']").forEach((el) => {
+    el.style.setProperty("--used", Math.min(used, 100));
+    el.style.setProperty("--today", elapsed);
+    el.classList.toggle("is-over", used > elapsed + 5);
+    el.setAttribute("aria-label", `Minuté ${used} % plánu, uplynulo ${elapsed} % mesiaca`);
   });
-  const list = window.FO.store.get("shopping", D.shopping);
+  $$("[data-kpi='budget-note']").forEach((el) => {
+    el.innerHTML = used - elapsed > 5
+      ? `<i class="bi bi-exclamation-circle text-danger" aria-hidden="true"></i> Minuté ${used} % plánu, mesiac je na ${elapsed} %.`
+      : `<i class="bi bi-check-circle text-success" aria-hidden="true"></i> Držíme sa plánu (${used} % pri ${elapsed} % mesiaca).`;
+  });
+
+  /* ---------- Nákup ---------- */
+  const list = store.get("shopping", D.shopping);
   const open = list.filter((s) => !s.done).length;
   $$("[data-kpi='shopping']").forEach((el) => (el.textContent = open));
   $$("[data-kpi='shopping-cart']").forEach((el) => (el.textContent = list.length - open));
 
-  /* Carousel – počítadlo */
+  /* ---------- Carousel – počítadlo ---------- */
   const carousel = $("#heroCarousel");
   const counter = $(".carousel-counter", carousel);
   const total = $$(".carousel-item", carousel).length;
   carousel.addEventListener("slid.bs.carousel", (e) => {
     counter.textContent = `${String(e.to + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
   });
-
-  /* Graf: kumulatívne výdavky v aktuálnom mesiaci (prekreslí sa aj po zmene témy) */
-  let expensesChart;
-  function renderExpensesChart() {
-    const canvas = $("#expensesChart");
-    if (!canvas || !window.Chart) return;
-    expensesChart?.destroy();
-    const days = today.getDate();
-    const perDay = Array(days).fill(0);
-    D.transactions.forEach((t) => {
-      if (t.date.startsWith(finance.thisMonth) && t.amount < 0 && t.cat !== "Sporenie") perDay[Number(t.date.slice(8)) - 1] += -t.amount;
-    });
-    let run = 0;
-    const cumulative = perDay.map((v) => (run += v));
-    const ctx = canvas.getContext("2d");
-    const fill = ctx.createLinearGradient(0, 0, 0, 180);
-    fill.addColorStop(0, "rgba(107,155,255,.40)");
-    fill.addColorStop(1, "rgba(107,155,255,0)");
-    const month = today.getMonth() + 1;
-    expensesChart = new Chart(ctx, {
-      type: "line",
-      data: {
-        labels: cumulative.map((_, i) => `${i + 1}. ${month}.`),
-        datasets: [{ label: "Výdavky spolu", data: cumulative, borderColor: window.NASTENKA_COLORS.action, backgroundColor: fill, fill: true }]
-      },
-      options: {
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => " " + czk(c.parsed.y) } } },
-        scales: {
-          x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
-          y: { beginAtZero: true, ticks: { maxTicksLimit: 4, callback: (v) => czk(v) } }
-        }
-      }
-    });
-  }
-  renderExpensesChart();
-  document.addEventListener("fo:theme", renderExpensesChart);
 });

@@ -10,13 +10,13 @@ Semestrálny projekt – responzívny web v **Bootstrap 5.3**.
 
 | Stránka | Súbor | Hlavný obsah |
 |---|---|---|
-| Prehľad | `index.html` | carousel, týždenné úlohy, najbližšie akcie, výdavky, nákup, rebríček, graf |
+| Prehľad | `index.html` | carousel, tento týždeň (úlohy + hviezdičky), najbližšie akcie, rozpočet mesiaca, nákup |
 | Kalendár | `kalendar.html` | mesiac / týždeň / agenda (FullCalendar), filter členov, detail v modale, pridanie udalosti (offcanvas) |
 | Domáce práce | `domace-prace.html` | 3 záložky: rozpis týždňa, body a odmeny, história (graf) |
 | Nákupy | `nakupy.html` | zoznam s odškrtávaním, obľúbené položky, jedálniček, tlač |
 | Škola a krúžky | `skola.html` | 4 záložky (člen), oznamy v accordione, rozvrh krúžkov |
 | Galéria | `galeria.html` | filter albumov, zväčšenie fotky v modale s listovaním |
-| Financie | `financie.html` | KPI, graf príjmy vs. výdavky, donut kategórií, rozpočet, **DataTable s 81 transakciami**, export CSV |
+| Financie | `financie.html` | KPI, príjmy a výdavky po mesiacoch, donut top 4 kategórií, rozpočet, **DataTable s 81 transakciami**, export CSV |
 | Môj profil | `profil.html` | **formulár so 14 poľami** a validáciou, členovia, nastavenia (z menu avatara) |
 | Režim nástenky | `nastenka.html` | zobrazenie pre tablet na chladničke |
 
@@ -81,3 +81,4 @@ Stačí otvoriť `index.html` v prehliadači (potrebný je internet kvôli CDN).
 - Fotky sú z [Pexels](https://www.pexels.com/license/) (bezplatná licencia, použitie na webe povolené), orezané a zmenšené:
   Luke Miller (lesná cesta), ayyeee ayyeee (pláž), FreeStockPro (prechádzka), Quang Nguyen Vinh (hory), Pexels foto ID 8653916 (chodník).
 - Obnovenie demo dát: Môj profil → Nastavenia → Obnoviť demo dáta.
+- Stav pred UX redizajnom je zálohovaný vo vetve `zaloha-pred-redizajnom`. Redizajn je rozdelený do commitov A–D, každý sa dá vrátiť samostatne (`git revert <commit>`).

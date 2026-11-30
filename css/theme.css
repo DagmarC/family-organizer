@@ -70,7 +70,7 @@
   --color-hover:   rgba(255, 255, 255, .08);
   --color-link:    var(--c-blue-300);
   --color-success-text: var(--c-mint-400);
-  --color-danger-text:  var(--c-coral-400);
+  --color-danger-text:  #ffc2b4;
   --color-warning-text: var(--c-yellow-400);
   --shadow-card: none;
 
@@ -835,3 +835,20 @@ b, strong { font-weight: var(--fw-medium); }
 .chart-legend li { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-meta); color: var(--color-text-muted); }
 .legend-line { width: 16px; height: 2px; background: var(--color-text); position: relative; }
 .legend-line::after { content: ""; position: absolute; left: 5px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-text); }
+
+/* =====================================================================
+   30. REDIZAJN – PREHĽAD: „Tento týždeň“ a „Rozpočet mesiaca“
+   ===================================================================== */
+.week-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: .85rem; }
+.ring-avatar { --size: 44px !important; }
+.ring-avatar::before { inset: 4px !important; background: var(--color-sunken) !important; }
+.ring-avatar > span { font-weight: var(--fw-bold); font-size: var(--fs-label); color: var(--color-text); }
+.week-row .rank-bar { display: block; height: 8px; }
+.week-stars { display: inline-flex; align-items: center; gap: .25rem; font-weight: var(--fw-bold); font-size: var(--fs-body); min-width: 3.2rem; justify-content: flex-end; }
+.week-stars .bi { color: var(--color-warning); font-size: .9em; }
+[data-bs-theme="light"] .week-stars .bi { color: #d9a400; }
+
+.budget-track { position: relative; height: 10px; border-radius: var(--r-pill); background: var(--color-surface-2); }
+.budget-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--used, 0) * 1%); border-radius: inherit; background: var(--color-success); }
+.budget-track.is-over .budget-fill { background: var(--color-danger); }
+.budget-today { position: absolute; top: -4px; bottom: -4px; left: calc(var(--today, 0) * 1%); width: 2px; border-radius: 1px; background: var(--color-strong); }
