@@ -52,6 +52,18 @@
     <span class="carousel-counter" aria-hidden="true">01 / 03</span>
   </section>
 
+  <!-- ============ MODULY ============ -->
+  <nav aria-label="Rýchly prístup k častiam" class="mb-4">
+    <ul class="row g-3 list-unstyled mb-0" id="moduleTiles">
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="kalendar.html"><span class="module-icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span><span class="module-name">Kalendár</span><span class="module-stat" data-mod="kalendar">—</span></a></li>
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="domace-prace.html"><span class="module-icon"><i class="bi bi-check2-square" aria-hidden="true"></i></span><span class="module-name">Domáce práce</span><span class="module-stat" data-mod="prace">—</span></a></li>
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="nakupy.html"><span class="module-icon"><i class="bi bi-cart" aria-hidden="true"></i></span><span class="module-name">Nákupy</span><span class="module-stat" data-mod="nakupy">—</span></a></li>
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="skola.html"><span class="module-icon"><i class="bi bi-backpack" aria-hidden="true"></i></span><span class="module-name">Škola a krúžky</span><span class="module-stat" data-mod="skola">—</span></a></li>
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="galeria.html"><span class="module-icon"><i class="bi bi-images" aria-hidden="true"></i></span><span class="module-name">Galéria</span><span class="module-stat" data-mod="galeria">—</span></a></li>
+      <li class="col-6 col-md-4 col-xl-2"><a class="module-tile" href="financie.html"><span class="module-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span><span class="module-name">Financie</span><span class="module-stat" data-mod="financie">—</span></a></li>
+    </ul>
+  </nav>
+
   <!-- ============ HLAVNÝ RIADOK ============ -->
   <div class="row g-4">
     <div class="col-lg-5">
@@ -99,6 +111,38 @@
       </div>
     </div>
   </div>
+
+  <!-- ============ MOJE ÚLOHY + NOVINKY ============ -->
+  <div class="row g-4 mt-0">
+    <div class="col-lg-7">
+      <section class="widget" aria-labelledby="w-dnes">
+        <div class="d-flex justify-content-between align-items-baseline gap-2">
+          <h2 class="widget-title" id="w-dnes">Dnešné úlohy</h2>
+          <span class="small text-body-secondary" id="todayCount">—</span>
+        </div>
+        <p class="widget-sub">Vezmi si voľnú úlohu alebo označ svoju ako splnenú – hviezdičky pribudnú hneď.</p>
+        <ul id="todayChores" class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mb-0" aria-live="polite"></ul>
+      </section>
+    </div>
+    <div class="col-lg-5">
+      <section class="widget" aria-labelledby="w-skola">
+        <div class="d-flex justify-content-between align-items-baseline gap-2">
+          <h2 class="widget-title" id="w-skola">Novinky zo školy a škôlky</h2>
+          <a href="skola.html" class="small fw-bold text-decoration-none">Všetky oznamy <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <ul id="noticeList" class="list-unstyled d-grid gap-3 mb-0"></ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ Z GALÉRIE ============ -->
+  <section class="mt-4" aria-labelledby="w-galeria">
+    <div class="d-flex justify-content-between align-items-baseline gap-2 mb-3">
+      <h2 class="widget-title mb-0" id="w-galeria">Z galérie</h2>
+      <a href="galeria.html" class="small fw-bold text-decoration-none">Celá galéria <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="row g-3" id="galleryStrip"></div>
+  </section>
 
 <!-- ============ MODAL: DETAIL AKCIE ============ -->
 <div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalTitle">

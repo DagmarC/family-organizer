@@ -88,6 +88,89 @@ document.addEventListener("DOMContentLoaded", () => {
   $$("[data-kpi='shopping']").forEach((el) => (el.textContent = open));
   $$("[data-kpi='shopping-cart']").forEach((el) => (el.textContent = list.length - open));
 
+  /* ---------- Moduly: živé údaje na dlaždiciach ---------- */
+  function renderModules() {
+    const st = chores.stats();
+    const done = memberIds.reduce((n, id) => n + st[id].done, 0);
+    const assigned = memberIds.reduce((n, id) => n + st[id].assigned, 0);
+    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+    const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    const eventsMonth = window.FO.eventsBetween(monthStart, monthEnd).length;
+    const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
+    const newNotices = Object.values(D.school).flatMap((s) => s.notices).filter((n) => parseDate(n.date) >= weekAgo).length;
+    const albums = new Set(D.gallery.map((g) => g.album)).size;
+    const balance = finance.monthTotals(finance.thisMonth).balance;
+    const stats = {
+      kalendar: `${eventsMonth} akcií v ${window.FO.MONTH_LOCATIVE[today.getMonth()]}`,
+      prace: `${done} / ${assigned} hotových`,
+      nakupy: `${open} na kúpenie`,
+      skola: `${newNotices} ${newNotices === 1 ? "nový oznam" : newNotices < 5 ? "nové oznamy" : "nových oznamov"}`,
+      galeria: `${D.gallery.length} fotiek · ${albums} albumy`,
+      financie: `${balance >= 0 ? "+" : "−"}${czk(Math.abs(balance))}`
+    };
+    Object.entries(stats).forEach(([k, v]) => $$(`[data-mod="${k}"]`).forEach((el) => (el.textContent = v)));
+  }
+
+  /* ---------- Dnešné úlohy rodiny (moje a voľné sa dajú hneď vybaviť) ---------- */
+  function renderToday() {
+    const me = window.FO.current();
+    const d = chores.todayDow;
+    const rank = (c) => { const s = chores.get(c.id, d); return s.done ? 3 : s.owner === me ? 0 : !s.owner ? 1 : 2; };
+    const all = chores.forDay(d);
+    const list = all.slice().sort((a, b) => rank(a) - rank(b)).slice(0, 6);
+    const doneAll = all.filter((c) => chores.get(c.id, d).done).length;
+    $("#todayCount").textContent = `${doneAll} / ${all.length} hotových`;
+    $("#todayChores").innerHTML = list.map((c) => {
+      const s = chores.get(c.id, d);
+      let action;
+      if (s.done) action = '<i class="bi bi-check-circle-fill fs-4 text-success" role="img" aria-label="Hotovo"></i>';
+      else if (s.owner === me) action = `<button type="button" class="btn btn-sm btn-success" data-act="done" data-id="${c.id}"><i class="bi bi-check-lg" aria-hidden="true"></i> Hotovo</button>`;
+      else if (!s.owner) action = `<button type="button" class="btn btn-sm btn-outline-primary" data-act="claim" data-id="${c.id}">Beriem si</button>`;
+      else action = `<span class="avatar avatar-sm avatar-outline" data-member="${s.owner}" title="${memberName(s.owner)}">${initial(s.owner)}</span>`;
+      const who = !s.owner ? "voľná" : s.owner === me ? "moja úloha" : memberName(s.owner);
+      return `
+        <li class="col">
+          <div class="today-chore ${s.done ? "is-done" : ""} ${s.owner ? "" : "is-free"}">
+            <span class="today-icon" aria-hidden="true">${c.icon}</span>
+            <span class="flex-grow-1 min-w-0"><span class="d-block fw-bold text-truncate">${escapeHtml(c.name)}</span><span class="small text-body-secondary">${who} · ${c.stars} ★</span></span>
+            ${action}
+          </div>
+        </li>`;
+    }).join("");
+    $$("#todayChores [data-act]").forEach((btn) => btn.addEventListener("click", () => {
+      const c = D.chores.find((x) => x.id === btn.dataset.id);
+      if (btn.dataset.act === "claim") { chores.set(c.id, d, { owner: me }); window.FO.toast(`${memberName(me)} si berie: ${c.name}`, "bi-hand-thumbs-up"); }
+      else { chores.set(c.id, d, { done: true }); window.FO.toast(`+${c.stars} ★ pre ${memberName(me)} – ${c.name} hotovo!`, "bi-star-fill"); }
+    }));
+  }
+
+  /* ---------- Novinky zo školy ---------- */
+  const notices = Object.entries(D.school)
+    .flatMap(([id, s]) => s.notices.map((n) => ({ ...n, member: id })))
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  $("#noticeList").innerHTML = notices.map((n) => `
+    <li class="notice">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+        <span class="fw-bold">${escapeHtml(n.title)}</span>
+        <span class="member-chip" data-member="${n.member}">${memberName(n.member)}</span>
+      </div>
+      <p class="small text-body-secondary mb-0">${parseDate(n.date).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric" })} · ${escapeHtml(n.text)}</p>
+    </li>`).join("");
+
+  /* ---------- Z galérie ---------- */
+  $("#galleryStrip").innerHTML = D.gallery.slice(0, 4).map((g) => `
+    <div class="col-6 col-lg-3">
+      <a class="strip-photo" href="galeria.html">
+        <img src="${g.img}" alt="${escapeHtml(g.alt)}" loading="lazy">
+        <span class="strip-caption">${escapeHtml(g.title)}</span>
+      </a>
+    </div>`).join("");
+
+  renderModules();
+  renderToday();
+  document.addEventListener("fo:chores", () => { renderModules(); renderToday(); });
+  document.addEventListener("fo:member", renderToday);
+
   /* ---------- Carousel – počítadlo ---------- */
   const carousel = $("#heroCarousel");
   const counter = $(".carousel-counter", carousel);

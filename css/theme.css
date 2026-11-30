@@ -855,3 +855,33 @@ b, strong { font-weight: var(--fw-medium); }
 /* najužšie notebooky (1200–1279 px): menu o stupeň menšie, aby ostalo v jednom riadku */
 @media (min-width: 1200px) and (max-width: 1279.98px) { .navbar .nav-link { font-size: .875rem; } }
 .carousel-counter { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+
+/* =====================================================================
+   31. PREHĽAD 2: moduly, moje úlohy dnes, novinky, galéria
+   ===================================================================== */
+.carousel-item { height: clamp(190px, 17vw, 270px); }
+
+.module-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .75rem; row-gap: .1rem; align-items: center;
+               height: 100%; padding: .9rem 1rem; border-radius: var(--r-lg); background: var(--color-surface); border: 1px solid transparent;
+               color: var(--color-text); text-decoration: none; box-shadow: var(--shadow-card); transition: transform .15s ease, border-color .15s ease; }
+[data-bs-theme="light"] .module-tile { border-color: var(--color-border); box-shadow: none; }
+.module-tile:hover, .module-tile:focus-visible { color: var(--color-text); border-color: var(--color-action); transform: translateY(-2px); }
+.module-icon { grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-md);
+               background: var(--bs-primary-bg-subtle); color: var(--color-link); font-size: 1.25rem; }
+.module-name { font-weight: var(--fw-bold); font-size: var(--fs-label); }
+.module-stat { font-size: var(--fs-meta); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.today-chore { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: var(--r-md); background: var(--color-surface-2); min-height: 64px; }
+.today-chore.is-free { background: transparent; border: 2px dashed var(--color-border); }
+.today-chore.is-done .fw-bold { text-decoration: line-through; color: var(--color-text-muted); }
+.today-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; font-size: 1.6rem; border-radius: var(--r-sm); background: var(--color-surface); }
+
+.notice { padding-bottom: .9rem; border-bottom: 1px solid var(--color-hairline); }
+.notice:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.strip-photo { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; }
+.strip-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.strip-photo:hover img, .strip-photo:focus-visible img { transform: scale(1.05); }
+.strip-caption { position: absolute; inset: auto 0 0 0; padding: 2rem .9rem .7rem; color: #fff; font-weight: var(--fw-bold); font-size: var(--fs-label);
+                 background: linear-gradient(to top, rgba(11, 20, 48, .85), rgba(11, 20, 48, 0)); }
+@media (prefers-reduced-motion: reduce) { .module-tile, .strip-photo img { transition: none; } .module-tile:hover { transform: none; } }

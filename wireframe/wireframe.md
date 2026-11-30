@@ -23,10 +23,14 @@
 | 1 | **Navigácia** | Logo / názov „Family Organizer“, prepínač svetlej/tmavej témy, upozornenia, avatar prihláseného člena (Môj profil, Členovia, Nastavenia, Režim nástenky, Prepnúť člena). Na mobile je 7 položiek menu pod hamburgerom. Názov položky vedie na stránku, šípka vedľa otvára podmenu. | `navbar`, `navbar-toggler`, `collapse`, `dropdown`, Bootstrap Icons |
 | – | Pozdrav | „Ahoj, [meno]!“ a krátky podnadpis. | typografia |
 | 2 | **Carousel** | 3 rotujúce snímky s fotkou a textom cez obrázok (rodinný výlet, dovolenka, víťaz týždňa). Hneď pod logom a menu. Na mobile sa skryje tlačidlo a dlhší text. | `carousel`, `carousel-caption`, `carousel-indicators` |
+| 2b | **Rýchly prístup** | 6 dlaždíc s ikonou a živým údajom: Kalendár (počet akcií), Domáce práce (hotové úlohy), Nákupy, Škola a krúžky (nové oznamy), Galéria, Financie (zostatok mesiaca). | grid `row`/`col`, Bootstrap Icons |
 | 3 | **Tento týždeň** (pôvodne bloky 3 + 7) | Riadok na člena: avatar s kruhom splnených úloh, meno, pruh %, počet hviezdičiek. Zoradené podľa hviezdičiek. | vlastný „ring“ + „rank-bar“, `list-unstyled` |
 | 4 | **Najbližšie akcie** | 3 udalosti: dátum, názov, čas, miesto a farebný štítok člena. Po ťuknutí sa otvorí detail. | `modal` |
 | 5 | **Rozpočet mesiaca** (pôvodne výdavky) | Minuté Kč z plánu, pruh čerpania so značkou dnešného dňa v mesiaci a slovné vyhodnotenie („držíme sa plánu“ / „míňame rýchlejšie“). | progress pruh, ikony |
 | 6 | **Nákup** | Počet položiek na kúpenie a koľko je v košíku, odkaz na zoznam. | odkaz-karta |
+| 7 | **Dnešné úlohy** | Úlohy rodiny na dnes; vlastné sa dajú označiť „Hotovo“, voľné „Beriem si“. | tlačidlá, toast |
+| 7b | **Novinky zo školy a škôlky** | 3 posledné oznamy so štítkom člena. | `list-unstyled`, badge |
+| 7c | **Z galérie** | 4 fotky s popisom, odkaz na galériu. | grid, obrázky |
 | 8 | **Päta** | Motto, copyright. | `footer` |
 
 Na mobile sú všetky bloky pod sebou na celú šírku, od 576 px sú bloky 5 a 6 vedľa seba.
