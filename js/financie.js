@@ -44,34 +44,32 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#kpiSavingsNote").innerHTML = `<i class="bi bi-caret-up-fill" aria-hidden="true"></i>${czk(savedThisMonth)} tento mesiac`;
   }
 
-  /* ---------- Graf: príjmy vs. výdavky ---------- */
+  /* ---------- Graf: príjmy a výdavky po mesiacoch + ušetrené ---------- */
+  const MONTH_SHORT = ["jan", "feb", "mar", "apr", "máj", "jún", "júl", "aug", "sep", "okt", "nov", "dec"];
   function renderFlow() {
-    const days = today.getDate();
-    const inc = Array(days).fill(0), out = Array(days).fill(0);
-    monthTx().forEach((t) => {
-      const i = Number(t.date.slice(8)) - 1;
-      if (i >= days || t.cat === "Sporenie") return;
-      if (t.amount > 0) inc[i] += t.amount; else out[i] += -t.amount;
+    const months = [...new Set(D.transactions.map((t) => t.date.slice(0, 7)))].sort().slice(-3);
+    const totals = months.map((m) => finance.monthTotals(m));
+    const labels = months.map((m) => {
+      const label = MONTH_SHORT[Number(m.slice(5)) - 1] + " " + m.slice(0, 4);
+      return m === finance.thisMonth ? `${label} (k ${today.getDate()}. ${today.getMonth() + 1}.)` : label;
     });
-    const cum = (arr) => { let r = 0; return arr.map((v) => (r += v)); };
-    const m = today.getMonth() + 1;
-    const ctx = $("#flowChart").getContext("2d");
-    const grad = (rgb) => { const g = ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, `rgba(${rgb},.35)`); g.addColorStop(1, `rgba(${rgb},0)`); return g; };
     charts.flow?.destroy();
-    charts.flow = new Chart(ctx, {
-      type: "line",
+    charts.flow = new Chart($("#flowChart"), {
+      type: "bar",
       data: {
-        labels: inc.map((_, i) => `${i + 1}. ${m}.`),
+        labels,
         datasets: [
-          { label: "Príjmy", data: cum(inc), borderColor: C.success, backgroundColor: grad("110,231,183"), fill: true },
-          { label: "Výdavky", data: cum(out), borderColor: C.danger, backgroundColor: grad("244,144,122"), fill: true }
+          { type: "bar", label: "Príjmy", data: totals.map((t) => t.income), backgroundColor: C.success, maxBarThickness: 42, order: 2 },
+          { type: "bar", label: "Výdavky", data: totals.map((t) => t.expenses), backgroundColor: C.danger, maxBarThickness: 42, order: 2 },
+          { type: "line", label: "Ušetrené", data: totals.map((t) => t.balance), borderColor: C.text, backgroundColor: C.text,
+            borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, tension: 0, order: 1 }
         ]
       },
       options: {
         interaction: { mode: "index", intersect: false },
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${czk(c.parsed.y)}` } } },
         scales: {
-          x: { grid: { display: false }, ticks: { maxTicksLimit: 7, maxRotation: 0 } },
+          x: { grid: { display: false } },
           y: { beginAtZero: true, ticks: { maxTicksLimit: 5, callback: (v) => czk(v) } }
         }
       }
@@ -85,21 +83,25 @@ document.addEventListener("DOMContentLoaded", () => {
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
   }
   function renderDonut() {
-    const cats = byCategory();
+    const all = byCategory();
+    const top = all.slice(0, 4);
+    const rest = all.slice(4).reduce((sum, c) => sum + c[1], 0);
+    const cats = rest ? [...top, ["Ostatné spolu", rest]] : top;
     const total = cats.reduce((s, c) => s + c[1], 0);
-    const palette = [...C.categorical, "#8fb3ff", "#c3cdf2", "#f9b4a3"];
+    const palette = [C.action, C.success, C.warning, C.danger, C.muted];
     charts.donut?.destroy();
     charts.donut = new Chart($("#categoryChart"), {
       type: "doughnut",
-      data: { labels: cats.map((c) => c[0]), datasets: [{ data: cats.map((c) => c[1]), backgroundColor: palette, spacing: 2 }] },
-      options: { cutout: "72%", plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${czk(c.parsed)}` } } } }
+      data: { labels: cats.map((c) => c[0]), datasets: [{ data: cats.map((c) => c[1]), backgroundColor: palette, borderColor: C.surface, borderWidth: 2 }] },
+      options: { cutout: "70%", plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${czk(c.parsed)}` } } } }
     });
     $("#donutTotal").textContent = czk(total);
     $("#categoryLegend").innerHTML = cats.map((c, i) => `
       <li class="d-flex align-items-center gap-2">
         <span class="legend-dot" style="background:${palette[i]}" aria-hidden="true"></span>
         <span class="flex-grow-1">${c[0]}</span>
-        <span class="fw-bold">${Math.round(c[1] / total * 100)} %</span>
+        <span class="text-body-secondary">${czk(c[1])}</span>
+        <span class="fw-bold text-end" style="min-width:3ch">${Math.round(c[1] / total * 100)} %</span>
       </li>`).join("");
   }
 

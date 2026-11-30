@@ -831,3 +831,7 @@ b, strong { font-weight: var(--fw-medium); }
   .navbar .avatar-btn .avatar { --size: 34px; }
   .navbar .navbar-toggler { padding: .25rem; }
 }
+/* Financie: legenda grafov */
+.chart-legend li { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-meta); color: var(--color-text-muted); }
+.legend-line { width: 16px; height: 2px; background: var(--color-text); position: relative; }
+.legend-line::after { content: ""; position: absolute; left: 5px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-text); }
