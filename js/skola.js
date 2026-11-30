@@ -60,5 +60,24 @@ document.addEventListener("DOMContentLoaded", () => {
       <td>${escapeHtml(c.place)}</td>
       <td class="text-end text-nowrap">${c.price ? czk(c.price) : "—"}</td>
     </tr>`).join("");
+  // mobil: kartičky zoskupené podľa dňa (bez posúvania tabuľky do strany)
+  const days = [...new Set(sorted.map((c) => c.day))];
+  $("#clubCards").innerHTML = days.map((day) => `
+    <section>
+      <h3 class="cat-title mb-2">${day}</h3>
+      <ul class="list-unstyled d-grid gap-2 mb-0">
+        ${sorted.filter((c) => c.day === day).map((c) => `
+          <li class="club-card" data-member="${c.member}">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <span class="fw-bolder">${escapeHtml(c.name)}</span>
+              <span class="member-chip" data-member="${c.member}">${memberName(c.member)}</span>
+            </div>
+            <div class="small text-body-secondary mt-1">
+              <i class="bi bi-clock" aria-hidden="true"></i> ${c.time} · <i class="bi bi-geo-alt" aria-hidden="true"></i> ${escapeHtml(c.place)}
+              <span class="float-end text-body fw-bold">${c.price ? czk(c.price) : "—"}</span>
+            </div>
+          </li>`).join("")}
+      </ul>
+    </section>`).join("");
   $("#clubTotal").textContent = czk(D.clubs.reduce((s, c) => s + c.price, 0));
 });

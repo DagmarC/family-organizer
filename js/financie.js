@@ -143,15 +143,29 @@ document.addEventListener("DOMContentLoaded", () => {
     pageLength: 10,
     lengthMenu: [10, 25, 50, { label: "Všetky", value: -1 }],
     columns: [
-      { data: "date", type: "string", className: "text-nowrap", render: (d, type) => (type === "display" || type === "filter" ? shortDate(parseDate(d)) : d) },
-      { data: "desc", render: (d, type) => (type === "display" ? escapeHtml(d) : d) },
-      { data: "cat" },
-      { data: "member", render: (d, type) => (type === "display" ? `<span class="member-chip" data-member="${d}">${memberName(d)}</span>` : memberName(d)) },
-      { data: "account" },
+      {
+        data: "date", type: "string", className: "text-nowrap",
+        render: (d, type) => {
+          if (type === "filter") return shortDate(parseDate(d));
+          if (type !== "display") return d;
+          const dt = parseDate(d);
+          // na mobile bez roka, aby sa tabuľka zmestila na šírku
+          return `<span class="d-none d-sm-inline">${shortDate(dt)}</span><span class="d-sm-none">${dt.getDate()}. ${dt.getMonth() + 1}.</span>`;
+        }
+      },
+      {
+        data: "desc",
+        render: (d, type, row) => (type === "display"
+          ? `${escapeHtml(d)}<div class="d-md-none small text-body-secondary mt-1">${row.cat} · <span class="member-chip" data-member="${row.member}">${memberName(row.member)}</span></div>`
+          : d)
+      },
+      { data: "cat", className: "d-none d-md-table-cell" },
+      { data: "member", className: "d-none d-md-table-cell", render: (d, type) => (type === "display" ? `<span class="member-chip" data-member="${d}">${memberName(d)}</span>` : memberName(d)) },
+      { data: "account", className: "d-none d-lg-table-cell" },
       {
         data: "amount", type: "num", className: "text-end text-nowrap",
         render: (d, type) => (type === "display"
-          ? `<span class="${d > 0 ? "text-success" : ""} fw-bold">${d > 0 ? "+" : "−"} ${czk(Math.abs(d), 2)}</span>`
+          ? `<span class="${d > 0 ? "text-success" : ""} fw-bold">${d > 0 ? "+" : "−"}\u00a0<span class="d-none d-sm-inline">${czk(Math.abs(d), 2)}</span><span class="d-sm-none">${czk(Math.abs(d))}</span></span>`
           : d)
       }
     ],
