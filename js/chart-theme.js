@@ -21,7 +21,7 @@
         samik: v("--member-samik"),
       },
       // poradie pre kategórie výdavkov
-      categorical: [v("--c-blue-400"), v("--c-mint-400"), v("--c-yellow-400"), v("--c-coral-400"), v("--c-violet-400")],
+      categorical: [v("--color-action"), v("--color-success"), v("--color-warning"), v("--color-danger"), v("--member-vlada")],
     };
 
     Chart.defaults.font.family = v("--font-ui");

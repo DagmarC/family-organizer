@@ -39,8 +39,10 @@
   --font-ui: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* ---------- 2. SEMANTIC TOKENS (zámer) ---------- */
-:root {
+/* ---------- 2. SEMANTIC TOKENS (zámer) ----------
+   Tmavé hodnoty platia predvolene aj pre každý prvok s data-bs-theme="dark"
+   (napr. náhľad fotky v galérii je tmavý aj vo svetlej téme). */
+:root, [data-bs-theme="dark"] {
   --color-bg:          var(--c-navy-600);
   --color-surface:     var(--c-navy-700);
   --color-surface-2:   var(--c-navy-800);  /* inputy, vnorené plochy */
@@ -661,6 +663,14 @@ select[multiple].form-select { background-image: none; }
    Mení iba sémantické tokeny – komponenty sa prefarbia samy.
    ===================================================================== */
 [data-bs-theme="light"] {
+  /* sýtejšie farby pre grafy, kruhy, pruhy a štítky na bielom pozadí */
+  --member-daska: #ee7d62;
+  --member-vlada: #9878f2;
+  --member-risko: #ebb92a;
+  --member-samik: #3cc994;
+  --color-success: #3cc994;
+  --color-warning: #ebb92a;
+  --color-danger:  #ee7d62;
   --color-bg:          #f3f5fb;
   --color-surface:     #ffffff;
   --color-surface-2:   #eef1f8;
@@ -885,3 +895,4 @@ b, strong { font-weight: var(--fw-medium); }
 .strip-caption { position: absolute; inset: auto 0 0 0; padding: 2rem .9rem .7rem; color: #fff; font-weight: var(--fw-bold); font-size: var(--fs-label);
                  background: linear-gradient(to top, rgba(11, 20, 48, .85), rgba(11, 20, 48, 0)); }
 @media (prefers-reduced-motion: reduce) { .module-tile, .strip-photo img { transition: none; } .module-tile:hover { transform: none; } }
+.lightbox { --bs-modal-color: var(--color-text); color: var(--color-text); }
