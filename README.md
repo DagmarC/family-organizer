@@ -35,6 +35,7 @@ Semestrálny projekt – responzívny web v **Bootstrap 5.3**.
 | Aspoň 3 záložky | `domace-prace.html` (3), `skola.html` (4) |
 | Ďalšie komponenty | dropdown, offcanvas, accordion, toast, tooltip, scrollspy, progress, badge, list group, button group, form switch |
 | Wireframe mobilnej domovskej stránky + popis | priečinok `wireframe/` |
+| Svetlá a tmavá téma | prepínač v lište (slnko / mesiac), Môj profil → Nastavenia; predvolene podľa systému |
 | URL projektu | `url.txt` |
 
 Overenie: automatický test (Playwright) skontroloval všetky požiadavky, 0 chýb v konzole, žiadne vodorovné pretečenie na 390 px a 1440 px, axe-core WCAG 2 A/AA bez porušení, HTML validné (html-validate).

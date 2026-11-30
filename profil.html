@@ -6,6 +6,16 @@
   <title>Môj profil · Family Organizer</title>
   <meta name="description" content="Profil člena domácnosti, členovia a nastavenia.">
   <meta name="theme-color" content="#1b2a5c">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* téma pred vykreslením (bez preblikutia): uložená voľba, inak podľa systému */
+    (function () {
+      var t = "auto";
+      try { t = JSON.parse(localStorage.getItem("fo-theme")) || "auto"; } catch (e) {}
+      if (t === "auto") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-bs-theme", t);
+    })();
+  </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +23,19 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
   
-  <link rel="stylesheet" href="css/theme.css?v=a59616aa">
+  <link rel="stylesheet" href="css/theme.css?v=d02e16de">
 </head>
 <body>
 <a class="visually-hidden-focusable skip-link" href="#obsah">Preskočiť na obsah</a>
 <nav class="navbar navbar-expand-xl sticky-top" aria-label="Hlavná navigácia">
   <div class="container-xxl">
-    <a class="navbar-brand brand-logo text-white" href="index.html">Family Organizer <span class="dot" aria-hidden="true">•</span></a>
+    <a class="navbar-brand brand-logo" href="index.html">Family Organizer <span class="dot" aria-hidden="true">•</span></a>
 
     <div class="d-flex align-items-center gap-1 order-xl-last ms-auto ms-xl-3">
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Otvoriť menu">
         <span class="navbar-toggler-icon"></span>
       </button>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Prepnúť tému" data-bs-toggle="tooltip" data-bs-title="Svetlá / tmavá téma"><i class="bi bi-moon-stars" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i></button>
       <a class="icon-btn d-none d-sm-inline-grid" href="nastenka.html" aria-label="Režim nástenky" data-bs-toggle="tooltip" data-bs-title="Režim nástenky pre tablet"><i class="bi bi-display" aria-hidden="true"></i></a>
       <a class="icon-btn" href="skola.html" aria-label="Upozornenia: 2 nové oznamy" data-bs-toggle="tooltip" data-bs-title="2 nové oznamy zo školy"><i class="bi bi-bell" aria-hidden="true"></i></a>
       <div class="dropdown">
@@ -310,6 +321,18 @@
       <!-- NASTAVENIA -->
       <section class="widget mt-4" id="nastavenia" aria-labelledby="settingsTitle">
         <h2 class="widget-title" id="settingsTitle">Nastavenia</h2>
+        <fieldset class="mb-4">
+          <legend class="form-label fs-6">Vzhľad</legend>
+          <div class="btn-group" role="group" aria-label="Téma">
+            <input type="radio" class="btn-check" name="themePref" id="thLight" value="light">
+            <label class="btn btn-outline-primary" for="thLight"><i class="bi bi-sun" aria-hidden="true"></i> Svetlá</label>
+            <input type="radio" class="btn-check" name="themePref" id="thDark" value="dark">
+            <label class="btn btn-outline-primary" for="thDark"><i class="bi bi-moon-stars" aria-hidden="true"></i> Tmavá</label>
+            <input type="radio" class="btn-check" name="themePref" id="thAuto" value="auto">
+            <label class="btn btn-outline-primary" for="thAuto"><i class="bi bi-circle-half" aria-hidden="true"></i> Podľa systému</label>
+          </div>
+          <div class="form-text">Voľba sa uloží v tomto prehliadači.</div>
+        </fieldset>
         <div class="d-flex flex-wrap gap-2">
           <a href="nastenka.html" class="btn btn-outline-primary"><i class="bi bi-tablet-landscape" aria-hidden="true"></i> Otvoriť režim nástenky</a>
           <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#resetModal"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Obnoviť demo dáta</button>
@@ -347,7 +370,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/data.js?v=a8497e48"></script>
-<script src="js/app.js?v=20bb72e9"></script>
+<script src="js/app.js?v=1881cac3"></script>
 <script src="js/profil.js?v=1a4980c4"></script>
 </body>
 </html>

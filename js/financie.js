@@ -242,5 +242,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function renderAll() { renderKpis(); renderFlow(); renderDonut(); renderTop(); renderBudget(); }
+  document.addEventListener("fo:theme", () => { renderFlow(); renderDonut(); });
   renderAll();
 });

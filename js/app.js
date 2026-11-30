@@ -61,6 +61,21 @@ window.FO = (function () {
     document.dispatchEvent(new CustomEvent("fo:member", { detail: id }));
   }
 
+  /* ---------- téma: light / dark / auto (podľa systému) ---------- */
+  const mqLight = window.matchMedia("(prefers-color-scheme: light)");
+  const themePref = () => store.get("theme", "auto");
+  const resolveTheme = (pref) => (pref === "auto" ? (mqLight.matches ? "light" : "dark") : pref);
+  function applyTheme(pref) {
+    const theme = resolveTheme(pref);
+    const changed = root.getAttribute("data-bs-theme") !== theme;
+    root.setAttribute("data-bs-theme", theme);
+    $$("#themeToggle").forEach((b) => b.setAttribute("aria-label", theme === "dark" ? "Prepnúť na svetlú tému" : "Prepnúť na tmavú tému"));
+    $$('input[name="themePref"]').forEach((r) => (r.checked = r.value === pref));
+    if (changed) document.dispatchEvent(new CustomEvent("fo:theme", { detail: theme }));
+  }
+  function setTheme(pref) { store.set("theme", pref); applyTheme(pref); }
+  mqLight.addEventListener("change", () => { if (themePref() === "auto") applyTheme("auto"); });
+
   /* ---------- toast ---------- */
   function toast(message, icon = "bi-check-circle") {
     const box = $("#toastArea");
@@ -184,13 +199,19 @@ window.FO = (function () {
     $$("[data-month-locative]").forEach((el) => (el.textContent = MONTH_LOCATIVE[today.getMonth()]));
     $$("[data-year]").forEach((el) => (el.textContent = today.getFullYear()));
     $$('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+    applyTheme(themePref());
+    $$("#themeToggle").forEach((b) => b.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
+      bootstrap.Tooltip.getInstance(b)?.hide();
+    }));
+    $$('input[name="themePref"]').forEach((r) => r.addEventListener("change", () => setTheme(r.value)));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   return {
     D, $, $$, store, today, czk, cap, parseDate, isoDate, longDate, shortDate, dow, escapeHtml,
     MONTH_LOCATIVE, WEEKDAY_SHORT, WEEKDAY_LONG,
-    memberIds, memberName, initial, current, setMember, toast,
+    memberIds, memberName, initial, current, setMember, toast, setTheme,
     eventsBetween, upcoming, chores, finance
   };
 })();

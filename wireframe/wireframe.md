@@ -18,7 +18,7 @@
 | # | Blok | Popis | Bootstrap komponenty |
 |---|---|---|---|
 | 1 | **Navigácia** | Logo / názov „Family Organizer“, ikona upozornení, avatar prihláseného člena (menu Môj profil, Členovia, Nastavenia, Prepnúť člena). Na mobile je 7 položiek menu skrytých pod hamburgerom. | `navbar`, `navbar-toggler`, `collapse`, `dropdown`, Bootstrap Icons |
-| – | Pozdrav | „Dobrý deň, [meno]“ a krátky podnadpis (pridané pri implementácii, aby bolo jasné, kto je prihlásený). | typografia |
+| – | Pozdrav | „Ahoj, [meno]!“ a krátky podnadpis (pridané pri implementácii, aby bolo jasné, kto je prihlásený). | typografia |
 | 2 | **Carousel** | 3 rotujúce snímky s fotkou a textom cez obrázok (najbližšia rodinná akcia, nákup, víťaz týždňa). Hneď pod logom a menu, ako vyžaduje zadanie. Na mobile sa skryje tlačidlo a dlhší text, ostane štítok, nadpis a dátum. | `carousel`, `carousel-caption`, `carousel-indicators` |
 | 3 | **Úlohy tento týždeň** | 4 kruhové ukazovatele, jeden na člena, s % splnených domácich prác. Farba kruhu = farba člena. | `card`/widget, vlastný CSS „ring“ |
 | 4 | **Najbližšie akcie** | 3 udalosti: dátum (deň + skratka dňa), názov, čas, miesto a farebný štítok člena. Po ťuknutí sa otvorí detail. | `list-unstyled`, `modal` |

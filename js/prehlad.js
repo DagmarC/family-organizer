@@ -84,9 +84,12 @@ document.addEventListener("DOMContentLoaded", () => {
     counter.textContent = `${String(e.to + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
   });
 
-  /* Graf: kumulatívne výdavky v aktuálnom mesiaci */
-  const canvas = $("#expensesChart");
-  if (canvas && window.Chart) {
+  /* Graf: kumulatívne výdavky v aktuálnom mesiaci (prekreslí sa aj po zmene témy) */
+  let expensesChart;
+  function renderExpensesChart() {
+    const canvas = $("#expensesChart");
+    if (!canvas || !window.Chart) return;
+    expensesChart?.destroy();
     const days = today.getDate();
     const perDay = Array(days).fill(0);
     D.transactions.forEach((t) => {
@@ -96,10 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const cumulative = perDay.map((v) => (run += v));
     const ctx = canvas.getContext("2d");
     const fill = ctx.createLinearGradient(0, 0, 0, 180);
-    fill.addColorStop(0, "rgba(107,155,255,.45)");
+    fill.addColorStop(0, "rgba(107,155,255,.40)");
     fill.addColorStop(1, "rgba(107,155,255,0)");
     const month = today.getMonth() + 1;
-    new Chart(ctx, {
+    expensesChart = new Chart(ctx, {
       type: "line",
       data: {
         labels: cumulative.map((_, i) => `${i + 1}. ${month}.`),
@@ -114,4 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+  renderExpensesChart();
+  document.addEventListener("fo:theme", renderExpensesChart);
 });

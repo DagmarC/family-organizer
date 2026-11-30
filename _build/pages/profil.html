@@ -205,6 +205,18 @@
       <!-- NASTAVENIA -->
       <section class="widget mt-4" id="nastavenia" aria-labelledby="settingsTitle">
         <h2 class="widget-title" id="settingsTitle">Nastavenia</h2>
+        <fieldset class="mb-4">
+          <legend class="form-label fs-6">Vzhľad</legend>
+          <div class="btn-group" role="group" aria-label="Téma">
+            <input type="radio" class="btn-check" name="themePref" id="thLight" value="light">
+            <label class="btn btn-outline-primary" for="thLight"><i class="bi bi-sun" aria-hidden="true"></i> Svetlá</label>
+            <input type="radio" class="btn-check" name="themePref" id="thDark" value="dark">
+            <label class="btn btn-outline-primary" for="thDark"><i class="bi bi-moon-stars" aria-hidden="true"></i> Tmavá</label>
+            <input type="radio" class="btn-check" name="themePref" id="thAuto" value="auto">
+            <label class="btn btn-outline-primary" for="thAuto"><i class="bi bi-circle-half" aria-hidden="true"></i> Podľa systému</label>
+          </div>
+          <div class="form-text">Voľba sa uloží v tomto prehliadači.</div>
+        </fieldset>
         <div class="d-flex flex-wrap gap-2">
           <a href="nastenka.html" class="btn btn-outline-primary"><i class="bi bi-tablet-landscape" aria-hidden="true"></i> Otvoriť režim nástenky</a>
           <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#resetModal"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Obnoviť demo dáta</button>

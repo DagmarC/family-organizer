@@ -207,5 +207,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderAll() { renderDays(); renderList(); renderSide(); renderRewards(); if ($("#tab-historia").classList.contains("active")) renderHistory(); }
   document.addEventListener("fo:chores", renderAll);
   document.addEventListener("fo:member", renderAll);
+  document.addEventListener("fo:theme", () => { if ($("#tab-historia").classList.contains("active")) renderHistory(); });
   renderAll();
 });

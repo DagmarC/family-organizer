@@ -74,12 +74,13 @@ def nav_html(active):
         for mid, name in (("daska", "Daška"), ("vlada", "Vláďa"), ("risko", "Riško"), ("samik", "Samík")))
     return f'''<nav class="navbar navbar-expand-xl sticky-top" aria-label="Hlavná navigácia">
   <div class="container-xxl">
-    <a class="navbar-brand brand-logo text-white" href="index.html">Family Organizer <span class="dot" aria-hidden="true">•</span></a>
+    <a class="navbar-brand brand-logo" href="index.html">Family Organizer <span class="dot" aria-hidden="true">•</span></a>
 
     <div class="d-flex align-items-center gap-1 order-xl-last ms-auto ms-xl-3">
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Otvoriť menu">
         <span class="navbar-toggler-icon"></span>
       </button>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Prepnúť tému" data-bs-toggle="tooltip" data-bs-title="Svetlá / tmavá téma"><i class="bi bi-moon-stars" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i></button>
       <a class="icon-btn d-none d-sm-inline-grid" href="nastenka.html" aria-label="Režim nástenky" data-bs-toggle="tooltip" data-bs-title="Režim nástenky pre tablet"><i class="bi bi-display" aria-hidden="true"></i></a>
       <a class="icon-btn" href="skola.html" aria-label="Upozornenia: 2 nové oznamy" data-bs-toggle="tooltip" data-bs-title="2 nové oznamy zo školy"><i class="bi bi-bell" aria-hidden="true"></i></a>
       <div class="dropdown">
@@ -150,6 +151,16 @@ def page(cfg):
   <title>{cfg["title"]} · Family Organizer</title>
   <meta name="description" content="{cfg["desc"]}">
   <meta name="theme-color" content="#1b2a5c">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* téma pred vykreslením (bez preblikutia): uložená voľba, inak podľa systému */
+    (function () {{
+      var t = "auto";
+      try {{ t = JSON.parse(localStorage.getItem("fo-theme")) || "auto"; }} catch (e) {{}}
+      if (t === "auto") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-bs-theme", t);
+    }})();
+  </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
