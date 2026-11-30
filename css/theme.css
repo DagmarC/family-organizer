@@ -647,11 +647,7 @@ select[multiple].form-select { background-image: none; }
   .navbar .nav-link { padding-inline: .45rem !important; font-size: .875rem; }
   .navbar .dropdown-toggle::after { margin-left: .2rem; }
 }
-/* na užších notebookoch sa ikony v menu skryjú, aby sa menu zmestilo do jedného riadku */
-@media (min-width: 1200px) and (max-width: 1365.98px) {
-  .navbar-nav .nav-link > .bi { display: none; }
-  .container-xxl { --bs-gutter-x: 3rem; }
-}
+@media (min-width: 1200px) and (max-width: 1365.98px) { .container-xxl { --bs-gutter-x: 3rem; } }
 
 /* Štítok v carouseli – menší a jemnejší */
 .carousel-caption .badge-me { font-size: .75rem; letter-spacing: .06em; padding: .3rem .7rem; }
@@ -805,3 +801,33 @@ b, strong { font-weight: var(--fw-medium); }
 .page-link { font-size: var(--fs-label); font-weight: var(--fw-medium); }
 .fc .fc-button { font-size: var(--fs-label); font-weight: var(--fw-medium); }
 .navbar-brand.brand-logo { font-size: 1.25rem; }
+
+/* =====================================================================
+   29. REDIZAJN – MENU: názov vedie na stránku, šípka otvára podmenu
+   ===================================================================== */
+.nav-split { display: flex; align-items: center; flex-wrap: wrap; }
+.navbar .dropdown-toggle-split { padding-inline: .2rem !important; min-width: 28px; justify-content: center; }
+.navbar .dropdown-toggle-split::after { margin-left: 0 !important; }
+.navbar .dropdown-toggle-split::before { display: none; }
+.navbar .dropdown-toggle-split:hover, .navbar .dropdown-toggle-split.show { color: var(--color-strong); background: var(--color-hover); border-radius: var(--r-sm); }
+.navbar .nav-link > .bi { font-size: 1rem; }
+.navbar .nav-link { gap: .4rem; }
+@media (max-width: 1199.98px) {
+  .nav-split .dropdown-menu { flex-basis: 100%; }
+  .navbar .dropdown-toggle-split { min-width: 44px; }
+}
+/* kompaktné menu pre notebooky 1200–1439 px: ikony ostávajú, zmenšia sa len medzery */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .navbar .nav-link { padding-inline: .3rem !important; gap: .3rem; }
+  .navbar .dropdown-toggle-split { min-width: 20px; padding-inline: .1rem !important; }
+  .navbar-brand.brand-logo { font-size: 1.1rem; margin-right: .5rem; }
+  .navbar .icon-btn { width: 40px; height: 40px; }
+  .navbar .icon-btn[href="nastenka.html"] { display: none !important; }
+  .navbar .navbar-nav { margin-left: .5rem !important; }
+}
+@media (max-width: 575.98px) {
+  .navbar .icon-btn { width: 38px; height: 38px; }
+  .navbar-brand.brand-logo { font-size: 1.05rem; margin-right: 0; }
+  .navbar .avatar-btn .avatar { --size: 34px; }
+  .navbar .navbar-toggler { padding: .25rem; }
+}

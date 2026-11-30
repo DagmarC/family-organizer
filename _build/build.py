@@ -61,8 +61,9 @@ def nav_html(active):
         is_active = key == active
         if sub:
             dd = "\n".join(f'            <li><a class="dropdown-item" href="{h}">{t}</a></li>' for h, t in sub)
-            items.append(f'''        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle{' active' if is_active else ''}" href="{href}" role="button" data-bs-toggle="dropdown" aria-expanded="false"{' aria-current="page"' if is_active else ''}><i class="bi {icon}" aria-hidden="true"></i>{label}</a>
+            items.append(f'''        <li class="nav-item dropdown nav-split">
+          <a class="nav-link{' active' if is_active else ''}" href="{href}"{' aria-current="page"' if is_active else ''}><i class="bi {icon}" aria-hidden="true"></i>{label}</a>
+          <button class="nav-link dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Podmenu: {label}"></button>
           <ul class="dropdown-menu">
 {dd}
           </ul>
