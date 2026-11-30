@@ -896,3 +896,15 @@ b, strong { font-weight: var(--fw-medium); }
                  background: linear-gradient(to top, rgba(11, 20, 48, .85), rgba(11, 20, 48, 0)); }
 @media (prefers-reduced-motion: reduce) { .module-tile, .strip-photo img { transition: none; } .module-tile:hover { transform: none; } }
 .lightbox { --bs-modal-color: var(--color-text); color: var(--color-text); }
+
+/* Donut vo Financiách: bublina nad súčtom, legenda vždy celá */
+.donut-box canvas { position: relative; z-index: 1; }
+.donut-center { z-index: 0; }
+.donut-layout { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.donut-layout #categoryLegend { width: 100%; }
+#categoryLegend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 3.2rem; align-items: center; gap: .5rem; }
+#categoryLegend li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#categoryLegend li > span:nth-child(3) { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .donut-layout { flex-direction: row; }
+}

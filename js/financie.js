@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="legend-dot" style="background:${palette[i]}" aria-hidden="true"></span>
         <span class="flex-grow-1">${c[0]}</span>
         <span class="text-body-secondary">${czk(c[1])}</span>
-        <span class="fw-bold text-end" style="min-width:3ch">${Math.round(c[1] / total * 100)} %</span>
+        <span class="fw-bold text-end">${Math.round(c[1] / total * 100)} %</span>
       </li>`).join("");
   }
 
