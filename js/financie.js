@@ -139,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const table = new DataTable("#txTable", {
     data: D.transactions,
+    autoWidth: false,
     order: [[0, "desc"]],
     pageLength: 10,
     lengthMenu: [10, 25, 50, { label: "Všetky", value: -1 }],
@@ -159,9 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
           ? `${escapeHtml(d)}<div class="d-md-none small text-body-secondary mt-1">${row.cat} · <span class="member-chip" data-member="${row.member}">${memberName(row.member)}</span></div>`
           : d)
       },
-      { data: "cat", className: "d-none d-md-table-cell" },
-      { data: "member", className: "d-none d-md-table-cell", render: (d, type) => (type === "display" ? `<span class="member-chip" data-member="${d}">${memberName(d)}</span>` : memberName(d)) },
-      { data: "account", className: "d-none d-lg-table-cell" },
+      { data: "cat" },
+      { data: "member", render: (d, type) => (type === "display" ? `<span class="member-chip" data-member="${d}">${memberName(d)}</span>` : memberName(d)) },
+      { data: "account" },
       {
         data: "amount", type: "num", className: "text-end text-nowrap",
         render: (d, type) => (type === "display"
@@ -183,6 +184,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   $$('input[name="txType"]').forEach((r) => r.addEventListener("change", () => { typeFilter.value = r.value; table.draw(); }));
+
+  /* Responzívne stĺpce: skrývame ich cez DataTables (nie CSS), aby tabuľka vždy vyplnila celú šírku */
+  const mqMd = window.matchMedia("(min-width: 768px)");
+  const mqLg = window.matchMedia("(min-width: 992px)");
+  function fitColumns() {
+    table.column(2).visible(mqMd.matches, false); // Kategória
+    table.column(3).visible(mqMd.matches, false); // Člen
+    table.column(4).visible(mqLg.matches, false); // Účet
+    table.columns.adjust().draw(false);
+  }
+  mqMd.addEventListener("change", fitColumns);
+  mqLg.addEventListener("change", fitColumns);
+  fitColumns();
 
   /* ---------- Export CSV (aktuálne vyfiltrované riadky) ---------- */
   $("#exportCsv").addEventListener("click", () => {
